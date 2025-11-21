@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <title>Don birria Mexican Restaurant - Contact</title>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+     <link rel="stylesheet" href="/static/css/animate.css">
+     <link rel="stylesheet" href="/static/css/owl.carousel.css">
+     <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="/static/SweetAlert/sweetalert2.min.css">
+     <link rel="stylesheet" href="/static/css/magnific-popup.css">
+
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+     <link rel="stylesheet" href="/static/css/templatemo-style.css">
+     <link rel="stylesheet" href="/static/css/custom.css">
+     <link rel="stylesheet" href="/static/css/login.css">
+
+     <style>
+          #contact {
+               background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+               min-height: 100vh;
+               display: flex;
+               align-items: center;
+               padding: 140px 0 60px;
+          }
+
+          .contact-box {
+               background: #2a2a2a;
+               padding: 50px 40px;
+               border-radius: 12px;
+               box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+               margin: 0 auto;
+               max-width: 650px;
+          }
+
+          .contact-logo {
+               display: block;
+               margin: 0 auto 30px;
+               max-width: 120px;
+               height: auto;
+               background: #1a1a1a;
+               padding: 15px;
+               border-radius: 50%;
+               box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+          }
+
+          .contact-box h2 {
+               text-align: center;
+               color: #ffffff;
+               margin-bottom: 40px;
+               font-size: 32px;
+               font-weight: 600;
+               letter-spacing: 1px;
+          }
+
+          .form-group {
+               margin-bottom: 25px;
+          }
+
+          .form-group label {
+               display: block;
+               margin-bottom: 10px;
+               color: #b0b0b0;
+               font-weight: 400;
+               font-size: 14px;
+               letter-spacing: 0.5px;
+          }
+
+          .form-group label i {
+               margin-right: 8px;
+               color: #d2691e;
+          }
+
+          .form-control {
+               width: 100%;
+               padding: 14px 18px;
+               border: none;
+               border-bottom: 2px solid #3a3a3a;
+               background: transparent;
+               color: #ffffff;
+               font-size: 15px;
+               transition: all 0.3s;
+          }
+
+          .form-control::placeholder {
+               color: #666;
+          }
+
+          .form-control:focus {
+               outline: none;
+               border-bottom-color: #d2691e;
+               background: rgba(210, 105, 30, 0.05);
+          }
+
+          textarea.form-control {
+               resize: vertical;
+               min-height: 120px;
+               border: 2px solid #3a3a3a;
+               border-radius: 6px;
+               background: rgba(0, 0, 0, 0.2);
+               padding: 14px 18px;
+          }
+
+          textarea.form-control:focus {
+               border-color: #d2691e;
+          }
+
+          .btn-submit {
+               width: 100%;
+               padding: 16px;
+               background: linear-gradient(135deg, #d2691e 0%, #c85a1a 100%);
+               color: white;
+               border: none;
+               border-radius: 6px;
+               font-size: 16px;
+               font-weight: 600;
+               cursor: pointer;
+               transition: all 0.3s;
+               margin-top: 20px;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+          }
+
+          .btn-submit:hover {
+               background: linear-gradient(135deg, #ff8c42 0%, #d2691e 100%);
+               transform: translateY(-2px);
+               box-shadow: 0 6px 20px rgba(210, 105, 30, 0.4);
+          }
+
+          .back-link {
+               text-align: center;
+               margin-top: 25px;
+          }
+
+          .back-link a {
+               color: #d2691e;
+               text-decoration: none;
+               font-size: 14px;
+               transition: color 0.3s;
+          }
+
+          .back-link a:hover {
+               color: #ff8c42;
+          }
+     </style>
+</head>
+
+<body>
+
+     <section class="preloader">
+          <div class="spinner"><span class="spinner-rotate"></span></div>
+     </section>
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <a href="{{ url_for('home') }}" class="navbar-brand">
+                         <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                              style="height: 150px !important; width: auto; margin-top: -65px;">
+                    </a>
+               </div>
+
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                         <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                         <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                         <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li>
+                              <a href="{{ url_for('cart') }}" class="section-btn">
+                                   <i class="fa fa-shopping-cart"></i> Cart
+                                   {% if cart_count > 0 %}
+                                   <span class="badge"
+                                        style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                        {{ cart_count }}
+                                   </span>
+                                   {% endif %}
+                              </a>
+                         </li>
+
+                         {% if session['username'] %}
+                         <li class="dropdown">
+                              <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                                   aria-haspopup="true" aria-expanded="false">
+                                   Hello, {{ session['username'] }} <span class="caret"></span>
+                              </a>
+                              <ul class="dropdown-menu">
+                                   <li>
+                                        <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                             <i class="fa fa-history"></i> Purchase History
+                                        </a>
+                                   </li>
+                                   <li>
+                                        <a href="{{ url_for('logout') }}" style="color: #333;">
+                                             <i class="fa fa-sign-out"></i> Log out
+                                        </a>
+                                   </li>
+                              </ul>
+                         </li>
+                         {% else %}
+                         <li>
+                              <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                         </li>
+                         {% endif %}
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+
+     <section id="contact">
+          <div class="container">
+               <div class="row">
+                    <div class="col-md-12">
+                         <div class="contact-box">
+                              <img src="/static/images/Don birria logo.png" alt="Logo Don Birria" class="contact-logo">
+
+                              <h2>Contact Administrator</h2>
+
+                              <form action="{{ url_for('contact') }}" method="post" id="contact-form" role="form">
+                                   <div class="form-group">
+                                        <label for="cf-name"><i class="fa fa-user"></i> Full Name</label>
+                                        <input type="text" class="form-control" id="cf-name" name="name"
+                                             placeholder="Your full name" maxlength="60" required>
+                                   </div>
+
+                                   <div class="form-group">
+                                        <label for="cf-email"><i class="fa fa-envelope"></i> Email Address</label>
+                                        <input type="email" class="form-control" id="cf-email" name="email"
+                                             placeholder="you@example.com" maxlength="100" required>
+                                   </div>
+
+                                   <div class="form-group">
+                                        <label for="cf-subject"><i class="fa fa-tag"></i> Subject</label>
+                                        <input type="text" class="form-control" id="cf-subject" name="subject"
+                                             placeholder="What is this about?" maxlength="120" required>
+                                   </div>
+
+                                   <div class="form-group">
+                                        <label for="cf-message"><i class="fa fa-comment"></i> Message</label>
+                                        <textarea class="form-control" id="cf-message" name="message"
+                                             placeholder="Describe your inquiry in detail..." maxlength="600"
+                                             required></textarea>
+                                   </div>
+                                   <button type="submit" class="btn-submit" id="cf-submit">
+                                        <i class="fa fa-paper-plane"></i> Send Message
+                                   </button>
+
+                              </form>
+
+                              <div class="back-link">
+                                   <a href="{{ url_for('index') }}"><i class="fa fa-arrow-left"></i> Back to Home</a>
+                              </div>
+
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     {% if msg %}
+     <script>
+          Swal.fire({
+               icon: "{{ icon_type }}",
+               title: "{{ 'Success!' if icon_type=='success' else 'Attention!' }}",
+               text: "{{ msg }}",
+               confirmButtonColor: '#d2691e'
+          }).then(() => {
+               if ("{{ msg }}".includes("log in")) {
+                    window.location.href = "{{ url_for('login') }}";
+               }
+          });
+     </script>
+     {% endif %}
+
+     <script>
+          document.addEventListener('DOMContentLoaded', () => {
+
+               const form = document.getElementById('contact-form');
+
+               const regexText = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,'!()\-]+$/;
+
+               const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+
+               const numericFormat = /^\d+$/;
+
+               const emojiRegex = /\p{Emoji}/u;
+
+               const forbiddenHTML = /<|>|script|onerror|onload|img|iframe|javascript:/gi;
+
+
+               form.addEventListener('submit', (e) => {
+
+                    const name = document.getElementById('cf-name').value.trim();
+                    const email = document.getElementById('cf-email').value.trim();
+                    const subject = document.getElementById('cf-subject').value.trim();
+                    const message = document.getElementById('cf-message').value.trim();
+
+                    let error = "";
+
+                    const nameType = document.getElementById('cf-name').type;
+                    const subjectType = document.getElementById('cf-subject').type;
+                    const emailType = document.getElementById('cf-email').type;
+                    const messageType = document.getElementById('cf-message').type;
+
+                    if (nameType !== "text" || subjectType !== "text" || emailType !== "email" || messageType !== "textarea") {
+                         error = "Input manipulation detected.";
+                    }
+
+                    if (!error && (dateFormat.test(name) || numericFormat.test(name))) {
+                         error = "Invalid input detected in Full Name.";
+                    }
+
+                    if (!error && (dateFormat.test(subject) || numericFormat.test(subject))) {
+                         error = "Invalid input detected in Subject.";
+                    }
+
+                    if (
+                         nameType === "file" ||
+                         emailType === "file" ||
+                         subjectType === "file" ||
+                         messageType === "file"
+                    ) {
+                         error = "File uploads are not allowed here.";
+                    }
+
+                    if (!error && (emojiRegex.test(name) || emojiRegex.test(subject) || emojiRegex.test(message))) {
+                         error = "Emojis are not allowed.";
+                    }
+
+                    if (!error && (forbiddenHTML.test(name) || forbiddenHTML.test(subject) || forbiddenHTML.test(message))) {
+                         error = "HTML or code is not allowed.";
+                    }
+
+                    if (!error && (name.length > 60 || email.length > 100 || subject.length > 120 || message.length > 600)) {
+                         error = "Input exceeds allowed character limit.";
+                    }
+
+                    if (!error && !regexText.test(name)) {
+                         error = "Full Name contains invalid characters.";
+                    }
+
+                    if (!error && !regexText.test(subject)) {
+                         error = "Subject contains invalid characters.";
+                    }
+
+                    if (error) {
+                         e.preventDefault();
+                         Swal.fire({
+                              icon: "error",
+                              title: "Validation Error",
+                              text: error,
+                              confirmButtonColor: "#d2691e"
+                         });
+                    }
+
+               });
+          });
+     </script>
+     <script src="/static/js/jquery.js"></script>
+     <script src="/static/js/bootstrap.min.js"></script>
+     <script src="/static/js/jquery.stellar.min.js"></script>
+     <script src="/static/js/wow.min.js"></script>
+     <script src="/static/js/owl.carousel.min.js"></script>
+     <script src="/static/js/jquery.magnific-popup.min.js"></script>
+     <script src="/static/js/smoothscroll.js"></script>
+     <script src="/static/js/custom.js"></script>
+
+</body>
+
+</html>

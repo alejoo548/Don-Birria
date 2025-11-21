@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Don birria Mexican Restaurant - Order Confirmation</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/templatemo-style.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+
+    <style>
+        .confirmation-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+        }
+
+        .confirmation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .success-icon i {
+            color: white;
+            font-size: 40px;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .confirmation-title {
+            color: #333;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .confirmation-subtitle {
+            color: #666;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .order-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .order-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-info-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .order-info-value {
+            color: #333;
+        }
+
+        .order-total {
+            background: #D43F54;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .btn-action {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-action {
+            background: #D43F54;
+            color: white;
+        }
+
+        .btn-primary-action:hover {
+            background: #b8354a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 63, 84, 0.3);
+        }
+
+        .btn-secondary-action {
+            background: white;
+            color: #D43F54;
+            border: 2px solid #D43F54;
+        }
+
+        .btn-secondary-action:hover {
+            background: #D43F54;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a href="{{ url_for('home') }}" class="navbar-brand">
+                    <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                        style="height: 150px !important; width: auto; margin-top: -65px;">
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                    <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="{{ url_for('cart') }}" class="section-btn">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                            {% if cart_count > 0 %}
+                            <span class="badge" style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                {{ cart_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    {% if session['username'] %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            Hello, {{ session['username'] }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                    <i class="fa fa-history"></i> Purchase History
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('logout') }}" style="color: #333;">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="confirmation-card wow fadeInUp" data-wow-delay="0.2s">
+
+                        <div class="success-icon">
+                            <i class="fa fa-check"></i>
+                        </div>
+
+                        <h1 class="confirmation-title">Order Confirmed!</h1>
+                        <p class="confirmation-subtitle">
+                            Thank you for your purchase. Your order has been successfully processed.
+                        </p>
+
+                        {% if order %}
+                        <div class="order-info">
+                            <div class="order-info-row">
+                                <span class="order-info-label">Order ID:</span>
+                                <span class="order-info-value">#{{ order.id_orden }}</span>
+                            </div>
+                            <div class="order-info-row">
+                                <span class="order-info-label">PayPal Transaction:</span>
+                                <span class="order-info-value">{{ order.paypal_order_id }}</span>
+                            </div>
+                            <div class="order-info-row">
+                                <span class="order-info-label">Date:</span>
+                                <span class="order-info-value">{{ order.fecha_creacion.strftime('%B %d, %Y at %I:%M %p')
+                                    }}</span>
+                            </div>
+                            <div class="order-info-row">
+                                <span class="order-info-label">Payment Method:</span>
+                                <span class="order-info-value">
+                                    <i class="fa fa-paypal"></i> PayPal
+                                </span>
+                            </div>
+                            <div class="order-info-row">
+                                <span class="order-info-label">Status:</span>
+                                <span class="order-info-value" style="color: #28a745; font-weight: bold;">
+                                    ✓ {{ order.estado.upper() }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="order-total">
+                            <span>TOTAL PAID:</span>
+                            <span>${{ "%.2f"|format(order.total) }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="action-buttons">
+                            <a href="{{ url_for('menu') }}" class="btn-action btn-primary-action">
+                                <i class="fa fa-shopping-bag"></i> Continue Shopping
+                            </a>
+                            <a href="{{ url_for('home') }}" class="btn-action btn-secondary-action">
+                                <i class="fa fa-home"></i> Go to Home
+                            </a>
+                        </div>
+
+                        <div
+                            style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6;">
+                            <p style="color: #666; margin: 0;">
+                                <i class="fa fa-envelope"></i>
+                                A confirmation email with order details has been sent to <strong>{{ order.correo
+                                    }}</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/wow.min.js"></script>
+    <script src="/static/js/custom.js"></script>
+</body>
+
+</html>

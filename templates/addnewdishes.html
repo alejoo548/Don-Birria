@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Don Birria Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/css/dropify.min.css" />
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/addnewdishes.css">
+    <script src="/static/SweetAlert/sweetalert2.all.min.js"></script>
+    <script src="/static/SweetAlert/sweetalert2.js"></script>
+
+    <style>
+        .form-group input[type="number"]#dish-price {
+            width: 100%;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">DB</div>
+                <div class="logo-text">Don Birria</div>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                    </div>
+                    <span>Overview</span>
+                </a>
+                <a href="{{ url_for('addnewdishes') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-2-.9-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </div>
+                    <span>Add new dishes</span>
+                </a>
+                <a href="{{ url_for('thebirriamenu') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.5l2.96 3.83c.6.77 1.48 1.25 2.46 1.25.65 0 1.27-.21 1.8-.58L9.04 6.5c-.6-.77-1.48-1.25-2.46-1.25-.65 0-1.27.21-1.8.58l10.26 13.21z" />
+                        </svg>
+                    </div>
+                    <span>The Birria Menu</span>
+                </a>
+                <a href="{{ url_for('UserManagement') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <span>User Management</span>
+                </a>
+                <a href="{{ url_for('carousel') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                    </div>
+                    <span>Carousel</span>
+                </a>
+                <a href="{{ url_for('user_support') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>Messages</span>
+                </a>
+                <a href="{{ url_for('sales_history') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18"></path>
+                        </svg>
+                    </div>
+                    <span>Sales History</span>
+                </a>
+            </nav>
+            <div class="logout">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </div>
+                    <span>Log out</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <h1 class="header-title">Don Birria Dashboard</h1>
+                <div class="header-right">
+                    <div class="admin-badge">
+                        <span class="admin-text">{{ username }}</span>
+
+                        <div class="admin-avatar">{{ username[0].upper() }}</div>
+                    </div>
+                </div>
+            </header>
+            {% if msg %}
+            <script>
+                Swal.fire({
+                    icon: '{{ icon_type }}',
+                    title: 'Attention!',
+                    text: '{{ msg }}',
+                    confirmButtonText: 'Accept'
+                });
+            </script>
+            {% endif %}
+
+            <main class="content-area">
+                <div class="form-card">
+                    <h2>{% if platillo %}Edit Dish{% else %}Add New Dish{% endif %}</h2>
+
+                    <form class="dish-form"
+                        action="{% if platillo %}{{ url_for('edit_dish', id_platillo=platillo.id_platillo) }}{% else %}{{ url_for('addnewdishes') }}{% endif %}"
+                        method="POST" enctype="multipart/form-data">
+
+                        <div class="form-group">
+                            <label for="dish-name">Dish Name</label>
+                            <input type="text" id="dish-name" name="dish-name" placeholder="Ex: Tacos al Pastor"
+                                value="{{ platillo.nombre_platillo if platillo else '' }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dish-image">Image of the Dish</label>
+
+                            <input type="file" id="dish-image" name="dish-image" class="dropify" accept="image/*"
+                                data-allowed-file-extensions="jpg jpeg png gif" data-max-file-size="5M" {% if platillo
+                                and platillo.imagen_url %}
+                                data-default-file="{{ url_for('static', filename=platillo.imagen_url) }}" {% endif %}>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="dish-type">Type of Dish</label>
+                            <select id="dish-type" name="dish-type" required>
+                                <option value="" disabled {% if not platillo %}selected{% endif %}>Select a category...
+                                </option>
+
+                                {% set categorias = ['Tacos', 'Starters', 'Main Courses', 'Specialties', 'Drinks',
+                                'Desserts'] %}
+                                {% for cat in categorias %}
+                                <option value="{{ cat }}" {% if platillo and platillo.categoria==cat %}selected{% endif
+                                    %}>
+                                    {{ cat }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dish-price">Price</label>
+                            <input type="number" id="dish-price" name="precio" placeholder="Ej: 12.50" step="0.01"
+                                min="0" max="500" value="{{ platillo.precio if platillo else '' }}" required
+                                oninput="validarPrecio(this)">
+                        </div>
+                        <div class="form-group">
+                            <label for="dish-description">Description (What the dish contains)</label>
+                            <textarea id="dish-description" name="dish-description" rows="5"
+                                placeholder="Ex: 3 tortillas..."
+                                required>{{ platillo.descripcion if platillo else '' }}</textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-draft">Cancel</button>
+                            <button type="submit" class="btn btn-publish">
+                                {% if platillo %}Save Changes{% else %}Publish Dish{% endif %}
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/js/dropify.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#dish-image').dropify({
+                messages: {
+                    'default': 'Drag and drop a file here or click',
+                    'replace': 'Drag and drop or click to replace',
+                    'remove': 'Remove',
+                    'error': 'Error: Please check file requirements.'
+                },
+                error: {
+                    'fileExtension': 'Extension not allowed (only JPG, JPEG, PNG, GIF).',
+                    'fileSize': 'File too large (5M max).'
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.dish-form');
+
+            form.addEventListener('submit', function (e) {
+
+                const nombreInput = document.getElementById('dish-name');
+                const descripcionInput = document.getElementById('dish-description');
+                const precioInput = document.querySelector('input[name="precio"]');
+                const categoria = document.getElementById('dish-type').value;
+
+                const nombre = nombreInput.value.trim();
+                const descripcion = descripcionInput.value.trim();
+                const precio = parseFloat(precioInput.value.trim());
+
+                const regexSeguro = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,()\-!]+$/;
+
+                let error = "";
+
+                if (nombreInput.type !== "text" ||
+                    descripcionInput.tagName.toLowerCase() !== "textarea" ||
+                    precioInput.type !== "number") {
+                    error = "Input manipulation detected.";
+                }
+
+                if (!error && (!nombre || !precio || !categoria)) {
+                    error = "All fields marked with (*) are required.";
+                }
+                else if (!error && nombre.length > 100) {
+                    error = "Dish name too long (max 100 characters).";
+                }
+                else if (!error && descripcion.length > 500) {
+                    error = "Description too long (max 500 characters).";
+                }
+                else if (!error && !regexSeguro.test(nombre)) {
+                    error = "Dish name contains invalid characters.";
+                }
+                else if (!error && !regexSeguro.test(descripcion)) {
+                    error = "Description contains invalid characters.";
+                }
+                else if (!error && (isNaN(precio) || precio === Infinity)) {
+                    error = "Price must be a valid number.";
+                }
+                else if (!error && precio < 0) {
+                    error = "Price cannot be negative.";
+                }
+                else if (!error && precio > 500) {
+                    error = "Price cannot exceed $500.";
+                }
+
+                if (error) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: "error",
+                        title: "Validation Error",
+                        text: error,
+                        confirmButtonText: "Accept"
+                    });
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

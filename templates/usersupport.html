@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Birria Dashboard - Support</title>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+
+    <style>
+        .support-container {
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin: 30px 20px;
+        }
+
+        .support-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .support-table thead {
+            background-color: #f8f9fa;
+        }
+
+        .support-table th {
+            color: #444;
+            font-weight: 700;
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .support-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            color: #555;
+            vertical-align: top;
+            font-size: 0.9rem;
+        }
+
+        .support-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-reply {
+            background-color: #d2691e;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reply:hover {
+            background-color: #a04d11;
+            color: white;
+        }
+
+        .message-date {
+            color: #888;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .user-info strong {
+            display: block;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .user-info span {
+            font-size: 0.85rem;
+            color: #d2691e;
+        }
+
+        .msg-subject {
+            font-weight: 600;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+     <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">DB</div>
+                <div class="logo-text">Don Birria</div>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                    </div>
+                    <span>Overview</span>
+                </a>
+                <a href="{{ url_for('addnewdishes') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-2-.9-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </div>
+                    <span>Add new dishes</span>
+                </a>
+                <a href="{{ url_for('thebirriamenu') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.5l2.96 3.83c.6.77 1.48 1.25 2.46 1.25.65 0 1.27-.21 1.8-.58L9.04 6.5c-.6-.77-1.48-1.25-2.46-1.25-.65 0-1.27.21-1.8.58l10.26 13.21z" />
+                        </svg>
+                    </div>
+                    <span>The Birria Menu</span>
+                </a>
+                <a href="{{ url_for('UserManagement') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <span>User Management</span>
+                </a>
+                <a href="{{ url_for('carousel') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                    </div>
+                    <span>Carousel</span>
+                </a>
+                <a href="{{ url_for('user_support') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>Messages</span>
+                </a>
+                <a href="{{ url_for('sales_history') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18"></path>
+                        </svg>
+                    </div>
+                    <span>Sales History</span>
+                </a>
+            </nav>
+            <div class="logout">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </div>
+                    <span>Log out</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <h1 class="header-title">User Support</h1>
+                <div class="header-right">
+                    <div class="admin-badge">
+                        <span class="admin-text">{{ username }}</span>
+                        <div class="admin-avatar">{{ username[0].upper() }}</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="support-container">
+                <h3 style="margin-bottom: 20px; font-weight: 600; color: #333;">Recent Inquiries</h3>
+
+                <form action="/admin/clear_messages" method="POST">
+                    <button type="submit" class="btn-reply" style="background-color: #dc3545;">
+                        Clear All Messages
+                    </button>
+                </form>
+
+
+                <div class="table-responsive">
+                    <table class="support-table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Date Received</th>
+                                <th width="20%">User Details</th>
+                                <th width="45%">Message Content</th>
+                                <th width="10%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for msg in messages %}
+                            <tr>
+                                <td class="message-date">
+                                    {{ msg.sent_date.strftime('%Y-%m-%d') }}<br>
+                                    <small>{{ msg.sent_date.strftime('%H:%M') }}</small>
+                                </td>
+                                <td class="user-info">
+                                    <strong>{{ msg.name }}</strong>
+                                    <span>{{ msg.email }}</span>
+                                </td>
+                                <td>
+                                    <span class="msg-subject">{{ msg.subject }}</span>
+                                    {{ msg.message }}
+                                </td>
+                                <td>
+                                    <button class="btn-reply btn-open-reply" data-email="{{ msg.email }}"
+                                        data-subject="{{ msg.subject }}" data-name="{{ msg.name }}"
+                                        data-message-id="{{ msg.id_message }}">
+                                        Reply
+                                    </button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 40px; color: #999;">
+                                    No new messages.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const replyButtons = document.querySelectorAll('.btn-open-reply');
+
+            replyButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const userEmail = this.dataset.email;
+                    const userName = this.dataset.name;
+                    const subject = this.dataset.subject;
+                    const messageId = this.dataset.messageId;
+
+                    Swal.fire({
+                        title: `Reply to: ${userName}`,
+                        html: `<strong>Subject:</strong> ${subject}<br><br><strong>Your reply:</strong>`,
+                        input: 'textarea',
+                        inputPlaceholder: 'Write your reply here...',
+                        showCancelButton: true,
+                        confirmButtonText: 'Send',
+                        confirmButtonColor: '#d2691e',
+                        showLoaderOnConfirm: true,
+                        preConfirm: (replyText) => {
+                            if (!replyText) {
+                                Swal.showValidationMessage('Reply cannot be empty');
+                                return false;
+                            }
+                            return sendReply(userEmail, subject, replyText, messageId, userName);
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            if (result.value.success) {
+                                Swal.fire('Sent!', 'Reply sent successfully', 'success')
+                                    .then(() => location.reload());
+                            } else {
+                                Swal.fire('Error', result.value.message, 'error');
+                            }
+                        }
+                    });
+                });
+            });
+
+            async function sendReply(email, subject, reply_text, message_id, name) {
+                try {
+                    const response = await fetch('/admin/reply_message', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: email,
+                            subject: subject,
+                            reply_text: reply_text,
+                            message_id: message_id,
+                            name: name
+                        })
+                    });
+                    return await response.json();
+                } catch (error) {
+                    console.error('Error:', error);
+                    return { success: false, message: error.toString() };
+                }
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

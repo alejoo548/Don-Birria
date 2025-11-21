@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Birria Dashboard - Sales History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/addnewdishes.css') }}">
+    <script src="{{ url_for('static', filename='SweetAlert/sweetalert2.all.min.js') }}"></script>
+
+    <style>
+        .content-area {
+            padding: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 24px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-card.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .orders-container {
+            display: grid;
+            gap: 24px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid #D44A5B;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-header {
+            padding: 20px 24px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .order-id {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .order-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .customer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .customer-email {
+            font-size: 0.875rem;
+            color: #999;
+        }
+
+        .order-status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .status-exitoso {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-body {
+            padding: 20px 24px;
+        }
+
+        .customer-section {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .product-quantity {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #28a745;
+            font-size: 1.05rem;
+        }
+
+        .order-footer {
+            padding: 16px 24px;
+            border-top: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .payment-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .payment-method {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .paypal-id {
+            font-size: 0.8rem;
+            color: #999;
+            font-family: monospace;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .filter-btn:hover {
+            border-color: #D44A5B;
+            color: #D44A5B;
+        }
+
+        .filter-btn.active {
+            background: #D44A5B;
+            color: white;
+            border-color: #D44A5B;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .payment-info {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">DB</div>
+                <div class="logo-text">Don Birria</div>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                    </div>
+                    <span>Overview</span>
+                </a>
+                <a href="{{ url_for('addnewdishes') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-2-.9-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </div>
+                    <span>Add new dishes</span>
+                </a>
+                <a href="{{ url_for('thebirriamenu') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.5l2.96 3.83c.6.77 1.48 1.25 2.46 1.25.65 0 1.27-.21 1.8-.58L9.04 6.5c-.6-.77-1.48-1.25-2.46-1.25-.65 0-1.27.21-1.8.58l10.26 13.21z" />
+                        </svg>
+                    </div>
+                    <span>The Birria Menu</span>
+                </a>
+                <a href="{{ url_for('UserManagement') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <span>User Management</span>
+                </a>
+                <a href="{{ url_for('carousel') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                    </div>
+                    <span>Carousel</span>
+                </a>
+                <a href="{{ url_for('user_support') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>Messages</span>
+                </a>
+                <a href="{{ url_for('sales_history') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18"></path>
+                        </svg>
+                    </div>
+                    <span>Sales History</span>
+                </a>
+            </nav>
+            <div class="logout">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </div>
+                    <span>Log out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <h1 class="header-title">Sales History</h1>
+                <div class="header-right">
+                    <div class="admin-badge">
+                        <span class="admin-text">{{ username }}</span>
+                        <div class="admin-avatar">{{ username[0].upper() }}</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content-area">
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ ordenes|length }}</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-number">
+                            {{ ordenes|selectattr('estado', 'equalto', 'exitoso')|list|length }}
+                        </div>
+                        <div class="stat-label">Completed Orders</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-number">
+                            {{ ordenes|selectattr('estado', 'equalto', 'pendiente')|list|length }}
+                        </div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-number">
+                            ${{ "%.2f"|format(ordenes|selectattr('estado', 'equalto', 'exitoso')|sum(attribute='total'))
+                            }}
+                        </div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-section">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterOrders('all')">All Orders</button>
+                        <button class="filter-btn" onclick="filterOrders('exitoso')">Completed</button>
+                        <button class="filter-btn" onclick="filterOrders('pendiente')">Pending</button>
+                    </div>
+                </div>
+
+                <!-- ORDERS LIST -->
+                <div class="orders-container" id="ordersContainer">
+                    {% if ordenes %}
+                    {% for orden in ordenes %}
+                    <div class="order-card" data-status="{{ orden.estado }}">
+                        <!-- Order Header -->
+                        <div class="order-header">
+                            <div class="order-header-left">
+                                <div class="order-id">Order #{{ orden.id_orden }}</div>
+                                <div class="order-date">
+                                    📅 {{ orden.fecha_formateada }}
+                                </div>
+                            </div>
+                            <div>
+                                <span class="order-status-badge status-{{ orden.estado }}">
+                                    {% if orden.estado == 'exitoso' %}
+                                    ✓ Completed
+                                    {% elif orden.estado == 'pendiente' %}
+                                    ⏱ Pending
+                                    {% else %}
+                                    ✗ Cancelled
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Order Body -->
+                        <div class="order-body">
+                            <!-- Customer Info -->
+                            <div class="customer-section">
+                                <div class="section-title">Customer Information</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">👤 {{ orden.nombre }} {{ orden.apellido }}</div>
+                                    <div class="customer-email">✉️ {{ orden.correo }}</div>
+                                    <div class="customer-email">🆔 @{{ orden.nombre_usuario }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Products -->
+                            <div class="section-title">Ordered Items ({{ orden.total_items }} items)</div>
+                            <div class="products-list">
+                                {% for detalle in orden.detalles %}
+                                <div class="product-item">
+                                    {% if detalle.imagen_url %}
+                                    <img src="/static/{{ detalle.imagen_url }}" alt="{{ detalle.nombre_platillo }}"
+                                        class="product-image" onerror="this.src='/static/images/default-food.jpg'">
+                                    {% else %}
+                                    <img src="/static/images/default-food.jpg" alt="{{ detalle.nombre_platillo }}"
+                                        class="product-image">
+                                    {% endif %}
+
+                                    <div class="product-details">
+                                        <div class="product-name">{{ detalle.nombre_platillo }}</div>
+                                        <div class="product-quantity">
+                                            Qty: {{ detalle.cantidad }} × ${{ "%.2f"|format(detalle.precio_unitario) }}
+                                        </div>
+                                    </div>
+
+                                    <div class="product-price">
+                                        ${{ "%.2f"|format(detalle.subtotal) }}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Order Footer -->
+                        <div class="order-footer">
+                            <div class="order-total">
+                                Total: ${{ "%.2f"|format(orden.total) }}
+                            </div>
+                            <div class="payment-info">
+                                <div class="payment-method">💳 Payment: {{ orden.metodo_pago|upper }}</div>
+                                {% if orden.paypal_order_id %}
+                                <div class="paypal-id">ID: {{ orden.paypal_order_id }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <!-- Empty State -->
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                        <h3>No orders yet</h3>
+                        <p>Orders will appear here once customers make purchases.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterOrders(status) {
+            const cards = document.querySelectorAll('.order-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (status === 'all') {
+                    card.style.display = '';
+                } else {
+                    card.style.display = card.dataset.status === status ? '' : 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

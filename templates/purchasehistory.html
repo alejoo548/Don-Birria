@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Don birria Mexican Restaurant - Purchase History</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="/static/css/templatemo-style.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+    <link rel="stylesheet" href="/static/css/menu.css">
+
+    <style>
+        .purchase-history-section {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .history-header h1 {
+            color: #D44A5B;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .history-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #D44A5B;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        .order-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .order-date {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .order-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-exitoso {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .status-pendiente {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .status-cancelado {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .order-items {
+            margin: 20px 0;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-quantity {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .item-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #D44A5B;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 15px;
+        }
+
+        .order-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .order-total span {
+            color: #D44A5B;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+
+        .payment-method i {
+            margin-right: 8px;
+            color: #D44A5B;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-history i {
+            font-size: 80px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-history h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .empty-history p {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .btn-view-details {
+            background-color: #D44A5B;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-view-details:hover {
+            background-color: #b83a4a;
+            color: white;
+            text-decoration: none;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            min-width: 200px;
+            margin: 10px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #D44A5B;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-status {
+                margin-top: 10px;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .payment-method {
+                margin-top: 10px;
+            }
+
+            .item-image {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a href="{{ url_for('home') }}" class="navbar-brand">
+                    <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                        style="height: 150px !important; width: auto; margin-top: -65px;">
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                    <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="{{ url_for('cart') }}" class="section-btn">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                            {% if cart_count > 0 %}
+                            <span class="badge" style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                {{ cart_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    {% if session['username'] %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            Hello, {{ session['username'] }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                    <i class="fa fa-history"></i> Purchase History
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('logout') }}" style="color: #333;">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE HISTORIAL DE COMPRAS -->
+    <section class="purchase-history-section">
+        <div class="container">
+            <div class="history-header wow fadeInUp" data-wow-delay="0.2s">
+                <h1>My Purchase History</h1>
+                <p>View all your orders and track their status</p>
+            </div>
+
+            {% if ordenes %}
+            <div class="stats-container wow fadeInUp" data-wow-delay="0.3s">
+                <div class="stat-card">
+                    <div class="stat-number">{{ ordenes|length }}</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        {{ ordenes|selectattr('estado', 'equalto', 'exitoso')|list|length }}
+                    </div>
+                    <div class="stat-label">Completed Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        ${{ "%.2f"|format(ordenes|selectattr('estado', 'equalto', 'exitoso')|sum(attribute='total')) }}
+                    </div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Lista de órdenes -->
+            <div class="row">
+                <div class="col-md-12">
+                    {% if ordenes %}
+                    {% for orden in ordenes %}
+                    <div class="order-card wow fadeInUp" data-wow-delay="{{ loop.index0 * 0.1 }}s">
+                        <!-- Encabezado de la orden -->
+                        <div class="order-header">
+                            <div>
+                                <div class="order-number">
+                                    <i class="fa fa-receipt"></i> Order #{{ orden.id_orden }}
+                                </div>
+                                <div class="order-date">
+                                    <i class="fa fa-calendar"></i> {{ orden.fecha_formateada }}
+                                </div>
+                            </div>
+                            <div>
+                                <span class="order-status status-{{ orden.estado }}">
+                                    {% if orden.estado == 'exitoso' %}
+                                    <i class="fa fa-check-circle"></i> Completed
+                                    {% elif orden.estado == 'pendiente' %}
+                                    <i class="fa fa-clock-o"></i> Pending
+                                    {% else %}
+                                    <i class="fa fa-times-circle"></i> Cancelled
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Productos de la orden -->
+                        <div class="order-items">
+                            {% for detalle in orden.detalles %}
+                            <div class="order-item">
+                                {% if detalle.imagen_url %}
+                                <img src="/static/{{ detalle.imagen_url }}" alt="{{ detalle.nombre_platillo }}"
+                                    class="item-image" onerror="this.src='/static/images/default-food.jpg'">
+                                {% else %}
+                                <img src="/static/images/default-food.jpg" alt="{{ detalle.nombre_platillo }}"
+                                    class="item-image">
+                                {% endif %}
+
+                                <div class="item-details">
+                                    <div class="item-name">{{ detalle.nombre_platillo }}</div>
+                                    <div class="item-quantity">
+                                        Quantity: {{ detalle.cantidad }} × ${{ "%.2f"|format(detalle.precio_unitario) }}
+                                    </div>
+                                </div>
+
+                                <div class="item-price">
+                                    ${{ "%.2f"|format(detalle.subtotal) }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Pie de la orden -->
+                        <div class="order-footer">
+                            <div class="order-total">
+                                Total: <span>${{ "%.2f"|format(orden.total) }}</span>
+                            </div>
+                            <div>
+                                <div class="payment-method">
+                                    <i class="fa fa-credit-card"></i>
+                                    <span>{{ orden.metodo_pago|upper }}</span>
+                                </div>
+                                {% if orden.paypal_order_id %}
+                                <small style="color: #999; display: block; margin-top: 5px;">
+                                    PayPal ID: {{ orden.paypal_order_id }}
+                                </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <!-- Sin órdenes -->
+                    <div class="empty-history wow fadeInUp" data-wow-delay="0.3s">
+                        <i class="fa fa-shopping-bag"></i>
+                        <h3>No purchase history yet</h3>
+                        <p>You haven't made any orders yet. Start exploring our delicious menu!</p>
+                        <a href="{{ url_for('menu') }}" class="btn-view-details">
+                            <i class="fa fa-utensils"></i> View Menu
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" data-stellar-background-ratio="0.5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-8">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Find us</h2>
+                        </div>
+                        <address class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>123 nulla a cursus rhoncus,<br> augue sem viverra 10870<br>id ultricies sapien</p>
+                        </address>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-8">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Reservation</h2>
+                        </div>
+                        <address class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>090-080-0650 | 090-070-0430</p>
+                            <p><a href="mailto:info@company.com">info@company.com</a></p>
+                            <p>LINE: eatery247 </p>
+                        </address>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-8">
+                    <div class="footer-info footer-open-hour">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Open Hours</h2>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>Monday: Closed</p>
+                            <div><strong>Tuesday to Friday</strong>
+                                <p>7:00 AM - 9:00 PM</p>
+                            </div>
+                            <div><strong>Saturday - Sunday</strong>
+                                <p>11:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <ul class="wow fadeInUp social-icon" data-wow-delay="0.4s">
+                        <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                        <li><a href="#" class="fa fa-twitter"></a></li>
+                        <li><a href="#" class="fa fa-instagram"></a></li>
+                        <li><a href="#" class="fa fa-google"></a></li>
+                    </ul>
+                    <div class="wow fadeInUp copyright-text" data-wow-delay="0.8s">
+                        <p><br>Copyright &copy; 2018 <br>Your Company Name<br><br>Design: TemplateMo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/wow.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/smoothscroll.js"></script>
+    <script src="/static/js/custom.js"></script>
+
+</body>
+
+</html>

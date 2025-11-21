@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Don birria Mexican Restaurant - My Cart</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="/static/css/templatemo-style.css">
+    <link rel="stylesheet" href="/static/css/menu.css">
+    <link rel="stylesheet" href="/static/css/cart.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+</head>
+
+<body>
+
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a href="{{ url_for('home') }}" class="navbar-brand">
+                    <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                        style="height: 150px !important; width: auto; margin-top: -65px;">
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                    <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="{{ url_for('cart') }}" class="section-btn">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                            {% if cart_count > 0 %}
+                            <span class="badge" style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                {{ cart_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    {% if session['username'] %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            Hello, {{ session['username'] }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                    <i class="fa fa-history"></i> Purchase History
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('logout') }}" style="color: #333;">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cart" data-stellar-background-ratio="0.5">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-12">
+                    <h2>My Shopping Cart</h2>
+                </div>
+
+                {% if cart_items %}
+
+                <div class="col-md-8 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="table-responsive">
+                        <table class="table table-cart">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr>
+                                    <td>
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <img src="{% if item.image %}{{ url_for('static', filename=item.image) }}{% else %}https://placehold.co/100x70/e0e0e0/909090?text=Sin+Imagen{% endif %}"
+                                                    class="media-object cart-product-img" alt="{{ item.name }}">
+                                            </div>
+                                            <div class="media-body">
+                                                <h4 class="media-heading">{{ item.name }}</h4>
+                                                <p style="font-size: 12px; color: #999;">{{ item.description[:50] }}...
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${{ "%.2f"|format(item.price) }}</td>
+                                    <td>
+                                        <input type="number" class="cart-quantity-input" value="{{ item.quantity }}"
+                                            min="1" max="20" readonly>
+                                    </td>
+                                    <td><strong>${{ "%.2f"|format(item.item_total) }}</strong></td>
+                                    <td>
+                                        <button class="btn-remove-item" title="Remove Item"
+                                            data-product-id="{{ item.id }}">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>${{ "%.2f"|format(totals.subtotal) }}</span>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>TOTAL</span>
+                            <span>${{ "%.2f"|format(totals.total) }}</span>
+                        </div>
+
+                        <a href="{{ url_for('checkout') }}" class="btn btn-checkout">Proceed to Checkout</a>
+                        <a href="{{ url_for('menu') }}" class="btn btn-shopping">Continue Shopping</a>
+
+                    </div>
+                </div>
+
+                {% else %}
+
+                <div class="col-md-12">
+                    <div class="cart-empty wow fadeInUp" data-wow-delay="0.3s">
+                        <h3>Your cart is currently empty</h3>
+                        <p>Looks like you haven't added any dishes yet. Explore our menu to find something delicious!
+                        </p>
+                        <a href="{{ url_for('menu') }}" class="btn">Go to Menu</a>
+                    </div>
+                </div>
+
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/wow.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/smoothscroll.js"></script>
+    <script src="/static/js/custom.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const removeButtons = document.querySelectorAll('.btn-remove-item');
+
+            removeButtons.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const productId = this.getAttribute('data-product-id');
+
+                    if (productId) {
+                        showConfirmationAlert(productId);
+                    }
+                });
+            });
+
+            const cartTableBody = document.querySelector('.table-cart tbody');
+
+            if (cartTableBody) {
+                cartTableBody.addEventListener('click', function (e) {
+                    const removeBtn = e.target.closest('.btn-remove-item');
+
+                    if (removeBtn) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        const productId = removeBtn.getAttribute('data-product-id');
+
+                        if (productId) {
+                            showConfirmationAlert(productId);
+                        }
+                    }
+                });
+            }
+
+            function showConfirmationAlert(productId) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#D43F54',
+                    cancelButtonColor: '#555',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false
+                }).then(function (result) {
+                    if (result.isConfirmed === true || result.value === true) {
+                        sendRemoveRequest(productId);
+                    }
+                });
+            }
+
+            async function sendRemoveRequest(productId) {
+                try {
+                    const response = await fetch('/remove_from_cart', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ product_id: productId })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Server error: ' + response.status);
+                    }
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: 'Your dish has been removed.',
+                            icon: 'success',
+                            confirmButtonColor: '#D43F54',
+                            allowOutsideClick: false
+                        }).then(function () {
+                            window.location.reload();
+                        });
+                    } else {
+                        throw new Error(data.message || 'Unknown error');
+                    }
+
+                } catch (error) {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Could not remove the item. Please try again.',
+                        icon: 'error',
+                        confirmButtonColor: '#D43F54'
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

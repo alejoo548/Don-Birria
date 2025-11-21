@@ -1,0 +1,243 @@
+ /* Modal Overlay */
+ .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Container */
+.modal-container {
+    background: white;
+    border-radius: 12px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Botón cerrar */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: #f0f0f0;
+    transform: rotate(90deg);
+}
+
+/* Imagen del platillo (lado izquierdo) */
+.modal-image {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+}
+
+/* Contenido del modal (lado derecho) */
+.modal-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.modal-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.modal-category {
+    display: inline-block;
+    background: #1d809f;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.modal-description {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.modal-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1d809f;
+    margin-bottom: 25px;
+}
+
+/* Cantidad */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.quantity-selector label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #1d809f;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.quantity-btn {
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #1d809f;
+    font-weight: 600;
+}
+
+.quantity-btn:hover {
+    background: #ecf7fa;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Botones de acción */
+.modal-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.btn-add-cart {
+    background: #1d809f;
+}
+
+.btn-add-cart:hover {
+    background: #156178;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(29, 128, 159, 0.3);
+}
+
+.btn-buy-now {
+    background: #ecb159;
+}
+
+.btn-buy-now:hover {
+    background: #d89a3d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 177, 89, 0.3);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+         opacity: 0;
+    }
+
+    to {
+         opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+         transform: translateY(50px);
+         opacity: 0;
+    }
+
+    to {
+         transform: translateY(0);
+         opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-container {
+         flex-direction: column;
+         max-width: 95%;
+    }
+
+    .modal-image {
+         min-height: 250px;
+    }
+
+    .modal-content {
+         padding: 25px;
+    }
+
+    .modal-title {
+         font-size: 22px;
+    }
+
+    .modal-price {
+         font-size: 26px;
+    }
+
+    .modal-actions {
+         flex-direction: column;
+    }
+}

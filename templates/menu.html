@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Don birria Mexican Restaurant - Menu</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="/static/css/templatemo-style.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+    <link rel="stylesheet" href="/static/css/menu.css">
+
+</head>
+
+<body>
+
+    <section class="preloader">
+        <div class="spinner">
+
+            <span class="spinner-rotate"></span>
+
+        </div>
+    </section>
+
+
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a href="{{ url_for('home') }}" class="navbar-brand">
+                    <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                        style="height: 150px !important; width: auto; margin-top: -65px;">
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                    <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="{{ url_for('cart') }}" class="section-btn">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                            {% if cart_count > 0 %}
+                            <span class="badge" style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                {{ cart_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    {% if session['username'] %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            Hello, {{ session['username'] }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                    <i class="fa fa-history"></i> Purchase History
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('logout') }}" style="color: #333;">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+    
+    <section id="menu" data-stellar-background-ratio="0.5">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-12 col-sm-12">
+                    <div class="section-title wow fadeInUp" data-wow-delay="0.1s">
+                        <h2>The Birria Menu</h2>
+                        <h4>Delicious Mexican Food</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-10 col-md-offset-1 col-sm-12">
+                    <div class="menu-controls wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="row">
+
+                            <div class="col-md-8 col-sm-12">
+                                <form role="form" method="get" action="#" onsubmit="return false;">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control"
+                                            placeholder="Search for a dish (e.g., Tacos, Guacamole...)"
+                                            name="search_query" id="searchInput" list="dish-suggestions">
+                                        <span class="input-group-btn">
+                                            <button class="btn" type="submit">Search</button>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="col-md-4 col-sm-12">
+                                <select class="form-control" id="categoryFilter" name="category_filter">
+                                    <option value="">All categories</option>
+
+                                    {% if categories %}
+                                    {% for cat in categories %}
+                                    <option value="{{ cat.categoria }}">{{ cat.categoria }}</option>
+                                    {% endfor %}
+                                    {% endif %}
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <datalist id="dish-suggestions">
+                {% if dish_names %}
+                {% for dish in dish_names %}
+                <option value="{{ dish.nombre_platillo }}">
+                    {% endfor %}
+                    {% endif %}
+            </datalist>
+
+
+            <div class="row" id="dishListContainer">
+
+                <div class="col-md-12" id="noResultsMessage" style="display: none;">
+                    <p style="text-align: center; color: white; padding: 40px 0; font-size: 1.2em;">
+                        No dishes found matching your search.
+                    </p>
+                </div>
+
+                {% if platillos %}
+                {% for platillo in platillos %}
+
+                <div class="col-md-4 col-sm-6 dish-item-wrapper">
+
+                    <div class="menu-thumb">
+
+                        <a href="#" class="dish-card" data-id="{{ platillo.id_platillo }}"
+                            data-name="{{ platillo.nombre_platillo }}" data-price="{{ platillo.precio }}"
+                            data-description="{{ platillo.descripcion }}" data-category="{{ platillo.categoria }}"
+                            data-image="{{ url_for('static', filename=platillo.imagen_url) if platillo.imagen_url else 'https://placehold.co/400x300/e0e0e0/909090?text=Sin+Imagen' }}">
+
+                            <div class="menu-image-frame">
+                                <img src="{{ url_for('static', filename=platillo.imagen_url) if platillo.imagen_url else 'https://placehold.co/400x300/e0e0e0/909090?text=Sin+Imagen' }}"
+                                    alt="{{ platillo.nombre_platillo }}">
+                            </div>
+                            <div class="menu-info">
+                                <div class="menu-item">
+                                    <h3>{{ platillo.nombre_platillo }}</h3>
+                                    <p>{{ platillo.descripcion[:50] }}{% if platillo.descripcion|length > 50 %}...{%
+                                        endif %}</p>
+                                </div>
+                                <div class="menu-price">
+                                    <span>${{ platillo.precio }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% else %}
+                <div class="col-md-12">
+                    <p style="text-align: center; color: white; padding: 40px 0;">
+                        No dishes available at this time.
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="dishModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-image" id="modalImage"></div>
+            <div class="modal-content">
+                <div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <span class="modal-category" id="modalCategory"></span>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-price" id="modalPrice"></div>
+                </div>
+                <div>
+                    <div class="quantity-selector">
+                        <label>Amount:</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1" readonly>
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="modal-btn btn-add-cart">Add to cart</button>
+                        <button class="modal-btn btn-buy-now">Buy now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer id="footer" data-stellar-background-ratio="0.5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-8">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Find us</h2>
+                        </div>
+                        <address class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>123 nulla a cursus rhoncus,<br> augue sem viverra 10870<br>id ultricies sapien</p>
+                        </address>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-8">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Reservation</h2>
+                        </div>
+                        <address class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>090-080-0650 | 090-070-0430</p>
+                            <p><a href="mailto:info@company.com">info@company.com</a></p>
+                            <p>LINE: eatery247 </p>
+                        </address>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-8">
+                    <div class="footer-info footer-open-hour">
+                        <div class="section-title">
+                            <h2 class="wow fadeInUp" data-wow-delay="0.2s">Open Hours</h2>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.4s">
+                            <p>Monday: Closed</p>
+                            <div><strong>Tuesday to Friday</strong>
+                                <p>7:00 AM - 9:00 PM</p>
+                            </div>
+                            <div><strong>Saturday - Sunday</strong>
+                                <p>11:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <ul class="wow fadeInUp social-icon" data-wow-delay="0.4s">
+                        <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                        <li><a href="#" class="fa fa-twitter"></a></li>
+                        <li><a href="#" class="fa fa-instagram"></a></li>
+                        <li><a href="#" class="fa fa-google"></a></li>
+                    </ul>
+                    <div class="wow fadeInUp copyright-text" data-wow-delay="0.8s">
+                        <p><br>Copyright &copy; 2018 <br>Your Company Name<br><br>Design: TemplateMo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/wow.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/smoothscroll.js"></script>
+    <script src="/static/js/menu.js"></script>
+    <script src="/static/js/custom.js"></script>
+
+</body>
+
+</html>

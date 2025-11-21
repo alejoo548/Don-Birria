@@ -1,0 +1,12 @@
+navbar-brand img {
+    /* Cambia 80px al tamaño que quieras (ej: 70px, 90px) */
+    height: 80px !important;
+    width: auto !important; /* Mantiene la proporción */
+}
+
+/* 2. Para la ALINEACIÓN vertical */
+.navbar-brand {
+    /* Esto "empuja" el logo hacia abajo para centrarlo. */
+    /* Juega con este valor (ej: 10px, 15px) hasta que se vea bien */
+    padding-top: 10px; 
+}

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Don Birria Dashboard - User Management</title>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/addnewdishes.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+
+    <style>
+        .page-content {
+            padding: 2rem;
+            background-color: #f9f9f9;
+        }
+
+        .table-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table-header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .user-table th,
+        .user-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .user-table th {
+            background-color: #fcfcfc;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .user-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .user-table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .badge {
+            padding: 0.3em 0.75em;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .badge-admin {
+            background-color: #ffe4e6;
+            color: #D43F54;
+        }
+
+        .badge-user {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        .badge-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-suspended {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+
+        .badge-google {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .badge-normal {
+            background-color: #e0f7fa;
+            color: #006064;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            margin: 0 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .action-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-role {
+            color: #4f46e5;
+        }
+
+        .btn-suspend {
+            color: #d97706;
+        }
+
+        .btn-activate {
+            color: #059669;
+        }
+
+        .btn-delete {
+            color: #dc2626;
+        }
+
+        .btn-self {
+            color: #777;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">DB</div>
+                <div class="logo-text">Don Birria</div>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                    </div>
+                    <span>Overview</span>
+                </a>
+                <a href="{{ url_for('addnewdishes') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-2-.9-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </div>
+                    <span>Add new dishes</span>
+                </a>
+                <a href="{{ url_for('thebirriamenu') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.5l2.96 3.83c.6.77 1.48 1.25 2.46 1.25.65 0 1.27-.21 1.8-.58L9.04 6.5c-.6-.77-1.48-1.25-2.46-1.25-.65 0-1.27.21-1.8.58l10.26 13.21z" />
+                        </svg>
+                    </div>
+                    <span>The Birria Menu</span>
+                </a>
+                <a href="{{ url_for('UserManagement') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <span>User Management</span>
+                </a>
+                <a href="{{ url_for('carousel') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                    </div>
+                    <span>Carousel</span>
+                </a>
+                <a href="{{ url_for('user_support') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>Messages</span>
+                </a>
+                <a href="{{ url_for('sales_history') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18"></path>
+                        </svg>
+                    </div>
+                    <span>Sales History</span>
+                </a>
+            </nav>
+            <div class="logout">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </div>
+                    <span>Log out</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <h1 class="header-title">User Management</h1>
+                <div class="header-right">
+                    <div class="admin-badge">
+                        <span class="admin-text">{{ username }}</span>
+                        <div class="admin-avatar">{{ username[0].upper() }}</div>
+                    </div>
+                </div>
+            </header>
+            <main class="page-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>All Users</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Registration Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <tr>
+                                    <td colspan="9" style="text-align: center; padding: 2rem;">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const LOGGED_IN_ADMIN = "{{ username }}";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUsers();
+
+            const tableContainer = document.querySelector('.table-container');
+            if (tableContainer) {
+                tableContainer.addEventListener('click', handleActionClick);
+            } else {
+                console.error("ERROR: '.table-container' not found.");
+            }
+        });
+
+        async function fetchUsers() {
+            try {
+                const response = await fetch('/get-users', { credentials: 'include' });
+                const data = await response.json();
+
+                if (!response.ok || !data.success) throw new Error(data.message || 'Error loading users.');
+                populateTable(data.users);
+            } catch (error) {
+                console.error('Error in fetchUsers:', error);
+                const tableBody = document.getElementById('user-table-body');
+                if (tableBody) {
+                    tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2rem; color:red;">${error.message}</td></tr>`;
+                }
+            }
+        }
+
+        function populateTable(users) {
+            const tableBody = document.getElementById('user-table-body');
+            if (!tableBody) return;
+
+            tableBody.innerHTML = '';
+
+            if (users.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:2rem;">No users found.</td></tr>';
+                return;
+            }
+
+            users.forEach(user => {
+                const isCurrentUser = (user.nombre_usuario === LOGGED_IN_ADMIN);
+                const roleClass = user.rol === 'admin' ? 'badge-admin' : 'badge-user';
+                const statusClass = user.estado === 'active' ? 'badge-active' : 'badge-suspended';
+                const typeClass = user.tipo_registro === 'google' ? 'badge-google' : 'badge-normal';
+                const formattedDate = user.fecha_registro ? new Date(user.fecha_registro).toLocaleString('en-US') : 'N/A';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id_usuario}</td>
+                    <td>${user.nombre} ${user.apellido}</td>
+                    <td>${user.nombre_usuario}</td>
+                    <td>${user.correo}</td>
+                    <td><span class="badge ${roleClass}">${user.rol === 'admin' ? 'Admin' : 'User'}</span></td>
+                    <td><span class="badge ${statusClass}">${user.estado}</span></td>
+                    <td><span class="badge ${typeClass}">${user.tipo_registro}</span></td>
+                    <td>${formattedDate}</td>
+                    <td class="actions-cell">
+                        ${isCurrentUser
+                        ? '<span class="btn-self">(Your Account)</span>'
+                        : `
+                            <button class="action-btn btn-role" title="Change Role"
+                                    data-action="role" data-id="${user.id_usuario}"
+                                    data-username="${user.nombre_usuario}" data-current-role="${user.rol}">
+                                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4m6.36-7.31c.39.39.39 1.02 0 1.41L15.91 16H18v2H12v-6h2v2.09l4-4L16.59 8.68c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41L16.59 11.5l1.77-1.77c.39-.39 1.02-.39 1.41 0M4 18v-3c0-.55.22-1.05.59-1.41L7.17 11l-1.41-1.41c-.39-.39-.39-1.02 0-1.41.39-.39 1.02-.39 1.41 0L8.59 9.5l1.77 1.77c.39.39.39 1.02 0 1.41-.39.39-1.02-.39-1.41 0L7.54 11.27 4 14.81V16H6v2H4z"/></svg>
+                            </button>
+                            ${user.estado === 'active' ? `
+                                <button class="action-btn btn-suspend" title="Suspend"
+                                        data-action="status" data-id="${user.id_usuario}"
+                                        data-username="${user.nombre_usuario}" data-new-status="suspended">
+                                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1.5-12h3v8h-3v-8z"/></svg>
+                                </button>
+                            ` : `
+                                <button class="action-btn btn-activate" title="Activate"
+                                        data-action="status" data-id="${user.id_usuario}"
+                                        data-username="${user.nombre_usuario}" data-new-status="active">
+                                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                </button>
+                            `}
+                            <button class="action-btn btn-delete" title="Delete"
+                                    data-action="delete" data-id="${user.id_usuario}"
+                                    data-username="${user.nombre_usuario}">
+                                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        `}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function handleActionClick(e) {
+            const button = e.target.closest('.action-btn');
+            if (!button) return;
+
+            const action = button.dataset.action;
+            const id = button.dataset.id;
+            const username = button.dataset.username;
+
+            if (action === 'role') {
+                const currentRole = button.dataset.currentRole;
+                handleChangeRole(id, username, currentRole);
+            } else if (action === 'status') {
+                const newStatus = button.dataset.newStatus;
+                handleChangeStatus(id, username, newStatus);
+            } else if (action === 'delete') {
+                handleDeleteUser(id, username);
+            }
+        }
+
+        function handleChangeRole(id, username, currentRole) {
+            const newRole = currentRole === 'admin' ? 'normal' : 'admin';
+            const displayRole = newRole === 'admin' ? 'Admin' : 'User';
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: `You are about to change the role of "${username}" to "${displayRole}".`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#D43F54',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, change role',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    performFetch(
+                        '/update-user-role',
+                        { user_id: id, new_role: newRole },
+                        `Role of ${username} changed to ${displayRole}.`
+                    );
+                }
+            });
+        }
+
+        function handleChangeStatus(id, username, newStatus) {
+            const actionText = newStatus === 'suspended' ? 'suspend' : 'activate';
+            Swal.fire({
+                title: 'Are you sure?',
+                text: `You are about to ${actionText} the account of "${username}".`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#D43F54',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: `Yes, ${actionText}`,
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    performFetch(
+                        '/update-user-status',
+                        { user_id: id, new_status: newStatus },
+                        `Account of ${username} ${newStatus === 'active' ? 'activated' : 'suspended'}.`
+                    );
+                }
+            });
+        }
+
+        function handleDeleteUser(id, username) {
+            Swal.fire({
+                title: 'IRREVERSIBLE ACTION!',
+                text: `You are about to permanently delete the account of "${username}". This action cannot be undone.`,
+                icon: 'error',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete permanently',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    performFetch(
+                        '/delete-user',
+                        { user_id: id },
+                        `User ${username} deleted successfully.`
+                    );
+                }
+            });
+        }
+
+        async function performFetch(url, body, successMessage) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    Swal.fire({
+                        title: 'Success',
+                        text: successMessage,
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    setTimeout(fetchUsers, 1000);
+                } else {
+                    Swal.fire({
+                        title: 'Error',
+                        text: data.message || 'An unexpected error occurred.',
+                        icon: 'error'
+                    });
+                }
+            } catch (error) {
+                console.error('Error in performFetch:', error);
+                Swal.fire({
+                    title: 'Error',
+                    text: 'Unable to connect to the server.',
+                    icon: 'error'
+                });
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

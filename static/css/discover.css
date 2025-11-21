@@ -1,0 +1,30 @@
+    /* Estilo para las tarjetas de 3 columnas */
+    .feature-thumb {
+        text-align: center;
+        padding: 20px;
+    }
+
+    /* * CAMBIO IMPORTANTE: 
+  * Asegura que el título H3 en las tarjetas sea blanco,
+  * ya que ahora el fondo es oscuro.
+ */
+    .feature-thumb h3 {
+        margin-top: 10px;
+        color: #ffffff;
+    }
+
+    /* * El texto <p> de .feature-thumb debería heredar el color
+  * claro (ej. #f9f9f9) de la sección principal.
+  * Si no lo hace, descomenta la siguiente regla:
+ */
+    /*
+ .feature-thumb p {
+     color: #f9f9f9; 
+ }
+ */
+
+    /* Esto asegura que tu video local sea responsivo */
+    video.img-responsive {
+        width: 100%;
+        height: auto;
+    }

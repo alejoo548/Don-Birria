@@ -1,0 +1,33 @@
+/* --- Solución para el carrusel --- */
+
+/* 1. Dale al 'slide' (el item) una altura fija */
+.slider .item {
+    height: 500px; /* Ajusta esto a la altura que quieras para tu carrusel */
+    position: relative; /* Necesario para la capa de texto */
+}
+
+/* 2. La magia: object-fit */
+.slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que la imagen cubra el espacio sin deformarse */
+    object-position: center; /* Centra la imagen */
+}
+
+/* 3. (Opcional) Oscurecer la imagen para que el texto se lea mejor */
+.slider .item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Capa oscura semitransparente */
+    z-index: 1;
+}
+
+/* 4. Asegurar que el texto esté por encima de la capa oscura */
+.slider .slider-caption {
+    position: relative;
+    z-index: 2;
+}

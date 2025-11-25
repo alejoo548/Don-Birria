@@ -1,0 +1,219 @@
+/*---------------------------------------
+  Checkout Section
+-----------------------------------------*/
+
+/* Estilo de fondo y fuente para la sección */
+.checkout-section {
+    background: #212121;
+    /* Fondo oscuro principal */
+    color: #f0f0f0;
+    padding: 120px 0;
+    /* Espacio para la barra de navegación fija */
+}
+
+/* Título principal de la página */
+.checkout-title {
+    color: #e84343;
+    /* Rojo acento de tu marca */
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+/* Contenedor del formulario de pago */
+.payment-form-container {
+    background: #2c2c2c;
+    /* Un gris un poco más claro que el fondo */
+    border-radius: 8px;
+    overflow: hidden;
+    /* Para contener los bordes redondeados de las pestañas */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo de las pestañas (Tarjeta / PayPal) */
+.nav-tabs {
+    border-bottom: 1px solid #444;
+}
+
+.nav-tabs>li {
+    width: 50%;
+    /* Dos pestañas, cada una al 50% */
+    text-align: center;
+}
+
+.nav-tabs>li>a {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 15px;
+    margin-right: 0;
+    border-bottom: 3px solid transparent;
+    /* Borde inactivo */
+}
+
+.nav-tabs>li>a:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* Pestaña activa */
+.nav-tabs>li.active>a,
+.nav-tabs>li.active>a:hover,
+.nav-tabs>li.active>a:focus {
+    background: transparent;
+    color: #fff;
+    border-bottom: 3px solid #e84343;
+    /* Indicador rojo activo */
+}
+
+/* Contenido de la pestaña */
+.tab-content {
+    padding: 30px;
+}
+
+.tab-title {
+    color: #fff;
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Estilo de los formularios */
+.card-form .form-group {
+    margin-bottom: 20px;
+}
+
+.card-form label {
+    color: #bbb;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+/* Estilo de los inputs */
+.form-control {
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 4px;
+    height: 45px;
+    box-shadow: none;
+}
+
+.form-control:focus {
+    background-color: #333;
+    color: #fff;
+    border-color: #e84343;
+    /* Resaltar con rojo al enfocar */
+    box-shadow: 0 0 5px rgba(232, 67, 67, 0.3);
+}
+
+.form-control::placeholder {
+    color: #777;
+}
+
+/* Botón de Pagar */
+.btn-pay {
+    background-color: #e84343;
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-pay:hover {
+    background-color: #c0392b;
+    /* Un rojo más oscuro al pasar el ratón */
+    color: #fff;
+}
+
+/* Pestaña de PayPal */
+.paypal-btn-container {
+    padding: 20px 0;
+}
+
+.paypal-btn-container p {
+    font-size: 1.1em;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* --- Resumen del Pedido --- */
+.order-summary-box {
+    background: #2c2c2c;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.order-summary-box h3 {
+    color: #fff;
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+.summary-item .item-name {
+    max-width: 70%;
+}
+
+.summary-item .item-price {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Línea divisora */
+.summary-divider {
+    border-top: 1px solid #444;
+}
+
+.summary-divider.total-divider {
+    border-top: 2px solid #555;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Total del resumen */
+.summary-total {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #fff;
+    margin-top: 15px;
+}
+
+.summary-total span:last-child {
+    color: #e84343;
+    /* Resaltar el precio total en rojo */
+}
+
+/* Botón de "Volver al Carrito" */
+.btn-return-cart {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.btn-return-cart:hover {
+    color: #fff;
+    text-decoration: none;
+}

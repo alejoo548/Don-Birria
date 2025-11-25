@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+     <title>Don birria Mexican Restaurant</title>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="description" content="">
+     <meta name="keywords" content="">
+     <meta name="author" content="">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+     <link rel="stylesheet" href="/static/css/animate.css">
+     <link rel="stylesheet" href="/static/css/owl.carousel.css">
+     <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="/static/css/magnific-popup.css">
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+     <link rel="stylesheet" href="/static/css/templatemo-style.css">
+     <link rel="stylesheet" href="/static/css/index.css">
+     <link rel="stylesheet" href="/static/css/custom.css">
+
+
+     <style>
+          .slide-bg {
+               min-height: 520px;
+               background-size: cover;
+               background-position: center;
+               background-repeat: no-repeat;
+          }
+
+          .floating-help-btn {
+               position: fixed;
+               bottom: 30px;
+               right: 30px;
+               background-color: #D44A5B;
+               color: white;
+               width: 60px;
+               height: 60px;
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 28px;
+               box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+               z-index: 1000;
+               transition: all 0.3s ease;
+          }
+
+          .floating-help-btn:hover {
+               background-color: #c23a4a;
+               transform: scale(1.1);
+               color: white;
+               text-decoration: none;
+          }
+     </style>
+
+
+</head>
+
+<body>
+
+     <section class="preloader">
+          <div class="spinner">
+
+               <span class="spinner-rotate"></span>
+
+          </div>
+     </section>
+
+
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <a href="{{ url_for('home') }}" class="navbar-brand">
+                         <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                              style="height: 150px !important; width: auto; margin-top: -65px;">
+                    </a>
+               </div>
+
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                         <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                         <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                         <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li>
+                              <a href="{{ url_for('cart') }}" class="section-btn">
+                                   <i class="fa fa-shopping-cart"></i> Cart
+                                   {% if cart_count > 0 %}
+                                   <span class="badge"
+                                        style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                        {{ cart_count }}
+                                   </span>
+                                   {% endif %}
+                              </a>
+                         </li>
+
+                         {% if session['username'] %}
+                         <li class="dropdown">
+                              <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                                   aria-haspopup="true" aria-expanded="false">
+                                   Hello, {{ session['username'] }} <span class="caret"></span>
+                              </a>
+                              <ul class="dropdown-menu">
+                                   <li>
+                                        <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                             <i class="fa fa-history"></i> Purchase History
+                                        </a>
+                                   </li>
+                                   <li>
+                                        <a href="{{ url_for('logout') }}" style="color: #333;">
+                                             <i class="fa fa-sign-out"></i> Log out
+                                        </a>
+                                   </li>
+                              </ul>
+                         </li>
+                         {% else %}
+                         <li>
+                              <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                         </li>
+                         {% endif %}
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+     <section id="home" class="slider" data-stellar-background-ratio="0.5">
+          <div class="row">
+               <div class="owl-carousel owl-theme">
+                    {% for slide in slides %}
+                    <div class="item slide-bg"
+                         data-bg="{{ url_for('static', filename=slide.imagen_url.lstrip('./')) }}">
+                         <div class="caption">
+                              <div class="container">
+                                   <div class="col-md-8 col-sm-12">
+                                        <h3>{{ slide.titulo }}</h3>
+                                        <h1>{{ slide.subtitulo }}</h1>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+                    {% endfor %}
+               </div>
+          </div>
+     </section>
+
+
+     <section id="about" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-6 col-sm-12">
+                         <div class="about-info">
+                              <div class="section-title wow fadeInUp" data-wow-delay="0.2s">
+                                   <h4>Welcome!</h4>
+                                   <h2>The fury and art of Mexico presented on grand plates</h2>
+                              </div>
+
+                              <div class="wow fadeInUp" data-wow-delay="0.4s">
+                                   <p>Hello friends, welcome to Don Birria's restaurant!
+                                        I'm Don Birria, and I hope you enjoy the experience. Here you'll find a wide
+                                        variety of Mexican culinary creations with traditional flavors, from the
+                                        crispiest tacos to the sweetest enchiladas. It's a pleasure to offer you our
+                                        culinary art. Welcome!.</p>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-6 col-sm-12">
+                         <div class="wow fadeInUp about-image" data-wow-delay="0.6s">
+                              <img src="/static/images/donbirria.JPG" class="img-responsive" alt="">
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+     <section id="menu" class="mexican-section">
+
+          <div class="fireflies-container">
+               <div class="firefly f1"></div>
+               <div class="firefly f2"></div>
+               <div class="firefly f3"></div>
+               <div class="firefly f4"></div>
+               <div class="firefly f5"></div>
+               <div class="firefly f6"></div>
+               <div class="firefly f7"></div>
+               <div class="firefly f8"></div>
+               <div class="firefly f9"></div>
+               <div class="firefly f10"></div>
+               <div class="firefly f11"></div>
+               <div class="firefly f12"></div>
+          </div>
+
+          <div class="container">
+               <div class="text-center">
+                    <div class="papel-picado-top">
+                         <div class="papel-picado-string left-side"></div>
+                         <div class="papel-picado-string right-side"></div>
+                    </div>
+
+                    <div class="mexican-content">
+                         <h2 class="mexican-title">Mexican Flavor</h2>
+                         <p class="mexican-subtitle">Tradition, color, and fire in every dish.</p>
+
+                         <a href="{{ url_for('menu') }}" class="mexican-btn">
+                              <span class="btn-cutlery">🍽️</span>
+                              <span>Go to Menu</span>
+                         </a>
+                    </div>
+
+                    <div class="papel-picado-bottom">
+                         <div class="papel-picado-string left-side"></div>
+                         <div class="papel-picado-string right-side"></div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <style>
+          .mexican-section {
+               padding: 80px 0;
+               background: #1a1d1f;
+               overflow: hidden;
+               position: relative;
+          }
+
+          @keyframes firefly-wander {
+               0% {
+                    transform: translate(0, 0) scale(1.1);
+                    opacity: 0;
+               }
+
+               10% {
+                    opacity: 1;
+               }
+
+               25% {
+                    transform: translate(calc(var(--x-end) * 0.25), calc(var(--y-end) * 0.25)) scale(1);
+               }
+
+               50% {
+                    transform: translate(calc(var(--x-end) * 0.5), calc(var(--y-end) * 0.5)) scale(1.1);
+                    opacity: 1;
+               }
+
+               75% {
+                    transform: translate(calc(var(--x-end) * 0.75), calc(var(--y-end) * 0.75)) scale(1);
+               }
+
+               90% {
+                    opacity: 1;
+               }
+
+               100% {
+                    transform: translate(var(--x-end), var(--y-end)) scale(1.1);
+                    opacity: 0;
+               }
+          }
+
+          .fireflies-container {
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               pointer-events: none;
+               perspective: 1000px;
+               z-index: 1;
+          }
+
+          .firefly {
+               position: absolute;
+               left: 50%;
+               top: 50%;
+               width: 5px;
+               height: 5px;
+               background: #ffeb3b;
+               border-radius: 50%;
+               box-shadow: 0 0 10px #ffeb3b,
+                    0 0 20px #ffeb3b,
+                    0 0 30px #ffd700,
+                    0 0 40px #f5a623;
+               animation: firefly-wander 15s infinite;
+               opacity: 0;
+          }
+
+          .firefly.f1 {
+               --x-end: -500px;
+               --y-end: -350px;
+               animation-delay: 0s;
+               animation-duration: 14s;
+          }
+
+          .firefly.f2 {
+               --x-end: 600px;
+               --y-end: -200px;
+               animation-delay: 1.5s;
+               animation-duration: 16s;
+          }
+
+          .firefly.f3 {
+               --x-end: -650px;
+               --y-end: 400px;
+               animation-delay: 3s;
+               animation-duration: 13s;
+          }
+
+          .firefly.f4 {
+               --x-end: 700px;
+               --y-end: 300px;
+               animation-delay: 4.5s;
+               animation-duration: 17s;
+          }
+
+          .firefly.f5 {
+               --x-end: -600px;
+               --y-end: -150px;
+               animation-delay: 6s;
+               animation-duration: 15s;
+          }
+
+          .firefly.f6 {
+               --x-end: 450px;
+               --y-end: 400px;
+               animation-delay: 7.5s;
+               animation-duration: 18s;
+          }
+
+          .firefly.f7 {
+               --x-end: -400px;
+               --y-end: 250px;
+               animation-delay: 9s;
+               animation-duration: 14s;
+          }
+
+          .firefly.f8 {
+               --x-end: 550px;
+               --y-end: -450px;
+               animation-delay: 10.5s;
+               animation-duration: 16s;
+          }
+
+          .firefly.f9 {
+               --x-end: 650px;
+               --y-end: -300px;
+               animation-delay: 12s;
+               animation-duration: 13s;
+          }
+
+          .firefly.f10 {
+               --x-end: -550px;
+               --y-end: 300px;
+               animation-delay: 13.5s;
+               animation-duration: 17s;
+          }
+
+          .firefly.f11 {
+               --x-end: 500px;
+               --y-end: -100px;
+               animation-delay: 15s;
+               animation-duration: 14s;
+          }
+
+          .firefly.f12 {
+               --x-end: -600px;
+               --y-end: 100px;
+               animation-delay: 16.5s;
+               animation-duration: 18s;
+          }
+
+          .papel-picado-top,
+          .papel-picado-bottom {
+               position: relative;
+               height: 25px;
+               margin-bottom: 40px;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+          }
+
+          .papel-picado-bottom {
+               margin-bottom: 0;
+               margin-top: 40px;
+          }
+
+          .papel-picado-string {
+               flex: 1;
+               height: 3px;
+               background: repeating-linear-gradient(90deg,
+                         #d44a5b 0px,
+                         #d44a5b 12px,
+                         #f5a623 12px,
+                         #f5a623 14px,
+                         #27ae60 14px,
+                         #27ae60 26px,
+                         transparent 26px,
+                         transparent 32px);
+               border-radius: 2px;
+               filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+          }
+
+          .papel-picado-string.left-side {
+               margin-right: 60px;
+          }
+
+          .papel-picado-string.right-side {
+               margin-left: 60px;
+          }
+
+          .mexican-content {
+               position: relative;
+               z-index: 2;
+          }
+
+          .mexican-title {
+               font-size: 48px;
+               font-weight: 900;
+               color: #d44a5b;
+               letter-spacing: 2px;
+               margin-bottom: 12px;
+               text-transform: uppercase;
+          }
+
+          .mexican-subtitle {
+               font-size: 18px;
+               color: #b0b0b0;
+               margin-bottom: 45px;
+               font-weight: 300;
+               letter-spacing: 0.5px;
+          }
+
+          .mexican-btn {
+               display: inline-flex;
+               align-items: center;
+               gap: 10px;
+               padding: 14px 45px;
+               font-size: 16px;
+               font-weight: 700;
+               letter-spacing: 1px;
+               background: linear-gradient(135deg, #d44a5b 0%, #e85d6d 100%);
+               color: white;
+               border: 2px solid #c23a4a;
+               border-radius: 50px;
+               text-decoration: none;
+               transition: all 0.3s ease;
+               box-shadow: 0 6px 20px rgba(212, 74, 91, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+               text-transform: uppercase;
+               white-space: nowrap;
+               position: relative;
+               z-index: 2;
+          }
+
+          .mexican-btn:hover {
+               transform: translateY(-3px);
+               box-shadow: 0 10px 30px rgba(212, 74, 91, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+               background: linear-gradient(135deg, #e85d6d 0%, #f07080 100%);
+               border-color: #e85d6d;
+               color: white;
+               text-decoration: none;
+          }
+
+          .mexican-btn:active {
+               transform: translateY(-1px);
+               box-shadow: 0 4px 12px rgba(212, 74, 91, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+          }
+
+          .btn-cutlery {
+               font-size: 20px;
+               display: inline-block;
+               animation: cutlery-bounce 2s infinite;
+          }
+
+          @keyframes cutlery-bounce {
+
+               0%,
+               100% {
+                    transform: translateY(0);
+               }
+
+               50% {
+                    transform: translateY(-4px);
+               }
+          }
+
+          /* RESPONSIVE */
+          @media (max-width: 768px) {
+               .mexican-section {
+                    padding: 60px 0;
+               }
+
+               .mexican-title {
+                    font-size: 36px;
+               }
+
+               .mexican-subtitle {
+                    font-size: 16px;
+                    margin-bottom: 30px;
+               }
+
+               .papel-picado-top,
+               .papel-picado-bottom {
+                    margin-bottom: 30px;
+               }
+
+               .papel-picado-string.left-side {
+                    margin-right: 40px;
+               }
+
+               .papel-picado-string.right-side {
+                    margin-left: 40px;
+               }
+
+               .mexican-btn {
+                    padding: 12px 35px;
+                    font-size: 14px;
+                    gap: 8px;
+               }
+
+               .btn-cutlery {
+                    font-size: 18px;
+               }
+          }
+
+          @media (max-width: 480px) {
+               .mexican-title {
+                    font-size: 28px;
+               }
+
+               .mexican-subtitle {
+                    font-size: 14px;
+               }
+
+               .papel-picado-string {
+                    display: none;
+               }
+
+               .papel-picado-top,
+               .papel-picado-bottom {
+                    height: 0;
+                    margin: 0;
+               }
+
+               .mexican-btn {
+                    padding: 11px 30px;
+                    font-size: 13px;
+               }
+          }
+     </style>
+
+
+
+
+     <footer id="footer" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-3 col-sm-8">
+                         <div class="footer-info">
+                              <div class="section-title">
+                                   <h2 class="wow fadeInUp" data-wow-delay="0.2s">Find us</h2>
+                              </div>
+                              <address class="wow fadeInUp" data-wow-delay="0.4s">
+                                   <p>123 nulla a cursus rhoncus,<br> augue sem viverra 10870<br>id ultricies sapien</p>
+                              </address>
+                         </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-8">
+                         <div class="footer-info">
+                              <div class="section-title">
+                                   <h2 class="wow fadeInUp" data-wow-delay="0.2s">Reservation</h2>
+                              </div>
+                              <address class="wow fadeInUp" data-wow-delay="0.4s">
+                                   <p>090-080-0650 | 090-070-0430</p>
+                                   <p><a href="mailto:info@company.com">info@company.com</a></p>
+                                   <p>LINE: eatery247 </p>
+                              </address>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-8">
+                         <div class="footer-info footer-open-hour">
+                              <div class="section-title">
+                                   <h2 class="wow fadeInUp" data-wow-delay="0.2s">Open Hours</h2>
+                              </div>
+                              <div class="wow fadeInUp" data-wow-delay="0.4s">
+                                   <p>Monday: Closed</p>
+                                   <div>
+                                        <strong>Tuesday to Friday</strong>
+                                        <p>7:00 AM - 9:00 PM</p>
+                                   </div>
+                                   <div>
+                                        <strong>Saturday - Sunday</strong>
+                                        <p>11:00 AM - 10:00 PM</p>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-2 col-sm-4">
+                         <ul class="wow fadeInUp social-icon" data-wow-delay="0.4s">
+                              <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                              <li><a href="#" class="fa fa-twitter"></a></li>
+                              <li><a href="#" class="fa fa-instagram"></a></li>
+                              <li><a href="#" class="fa fa-google"></a></li>
+                         </ul>
+
+                         <div class="wow fadeInUp copyright-text" data-wow-delay="0.8s">
+                              <p><br>Copyright &copy; 2018 <br>Your Company Name
+
+                                   <br><br>Design: TemplateMo
+                              </p>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </footer>
+
+
+     <script>
+          document.addEventListener('DOMContentLoaded', function () {
+               const dishCards = document.querySelectorAll('.dish-card');
+               const modal = document.getElementById('dishModal');
+               const closeModal = document.getElementById('closeModal');
+               const decreaseBtn = document.getElementById('decreaseQty');
+               const increaseBtn = document.getElementById('increaseQty');
+               const quantityInput = document.getElementById('quantity');
+
+               dishCards.forEach(card => {
+                    card.addEventListener('click', function (e) {
+                         e.preventDefault();
+
+                         const name = this.dataset.name;
+                         const price = this.dataset.price;
+                         const description = this.dataset.description;
+                         const category = this.dataset.category;
+                         const image = this.dataset.image;
+
+                         document.getElementById('modalTitle').textContent = name;
+                         document.getElementById('modalPrice').textContent = '$' + price;
+                         document.getElementById('modalDescription').textContent = description;
+                         document.getElementById('modalCategory').textContent = category;
+                         document.getElementById('modalImage').style.backgroundImage = `url('${image}')`;
+
+                         quantityInput.value = 1;
+
+                         modal.classList.add('active');
+                         document.body.style.overflow = 'hidden';
+                    });
+               });
+
+               closeModal.addEventListener('click', function () {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+               });
+
+               modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                         modal.classList.remove('active');
+                         document.body.style.overflow = '';
+                    }
+               });
+
+               decreaseBtn.addEventListener('click', function () {
+                    let qty = parseInt(quantityInput.value);
+                    if (qty > 1) {
+                         quantityInput.value = qty - 1;
+                    }
+               });
+
+               increaseBtn.addEventListener('click', function () {
+                    let qty = parseInt(quantityInput.value);
+                    quantityInput.value = qty + 1;
+               });
+          });
+     </script>
+
+     <script>
+          document.addEventListener("DOMContentLoaded", function () {
+               document.querySelectorAll(".slide-bg").forEach(function (el) {
+                    const bg = el.getAttribute("data-bg");
+                    if (bg) {
+                         el.style.backgroundImage = "url('" + bg + "')";
+                         el.style.backgroundSize = "cover";
+                         el.style.backgroundPosition = "center";
+                         el.style.backgroundRepeat = "no-repeat";
+                    }
+               });
+          });
+     </script>
+
+     <a href="{{ url_for('static', filename='uploads/pdf/Don Birria User Guide.pdf') }}" download
+          class="floating-help-btn" title="Download User Guide">
+          <i class="fa fa-question-circle"></i>
+     </a>
+
+
+
+     <script src="/static/js/jquery.js"></script>
+     <script src="/static/js/bootstrap.min.js"></script>
+     <script src="/static/js/jquery.stellar.min.js"></script>
+     <script src="/static/js/wow.min.js"></script>
+     <script src="/static/js/owl.carousel.min.js"></script>
+     <script src="/static/js/jquery.magnific-popup.min.js"></script>
+     <script src="/static/js/smoothscroll.js"></script>
+     <script src="/static/js/custom.js"></script>
+
+</body>
+
+</html>

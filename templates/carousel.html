@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carrusel – Don Birria Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/css/dropify.min.css" />
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/addnewdishes.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">DB</div>
+                <div class="logo-text">Don Birria</div>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                    </div>
+                    <span>Overview</span>
+                </a>
+                <a href="{{ url_for('addnewdishes') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-2-.9-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </div>
+                    <span>Add new dishes</span>
+                </a>
+                <a href="{{ url_for('thebirriamenu') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.5l2.96 3.83c.6.77 1.48 1.25 2.46 1.25.65 0 1.27-.21 1.8-.58L9.04 6.5c-.6-.77-1.48-1.25-2.46-1.25-.65 0-1.27.21-1.8.58l10.26 13.21z" />
+                        </svg>
+                    </div>
+                    <span>The Birria Menu</span>
+                </a>
+                <a href="{{ url_for('UserManagement') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <span>User Management</span>
+                </a>
+                <a href="{{ url_for('carousel') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 9.5v5.5H9v-5.5H6v-1.5h3V7h2v3.5h3v1.5h-3z" />
+                        </svg>
+                    </div>
+                    <span>Carousel</span>
+                </a>
+                <a href="{{ url_for('user_support') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>Messages</span>
+                </a>
+                <a href="{{ url_for('sales_history') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3zM21 9H3M21 15H3M9 3v18"></path>
+                        </svg>
+                    </div>
+                    <span>Sales History</span>
+                </a>
+            </nav>
+            <div class="logout">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <div class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </div>
+                    <span>Log out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <header class="header">
+                <h1 class="header-title">Carousel</h1>
+                <div class="header-right">
+                    <div class="admin-badge">
+                        <span class="admin-text">{{ username }}</span>
+                        <div class="admin-avatar">{{ username[0].upper() }}</div>
+                    </div>
+                </div>
+            </header>
+
+            {% if msg %}
+            <script>
+                Swal.fire({
+                    icon: '{{ icon_type }}',
+                    title: 'Attention!',
+                    text: '{{ msg }}',
+                    confirmButtonText: 'Accept'
+                });
+            </script>
+            {% endif %}
+
+            <main class="content-area">
+
+                <!-- FORM -->
+                <div class="form-card">
+                    <h2>{% if slide %}Edit Slide{% else %}Add New Slide{% endif %}</h2>
+
+                    <form class="dish-form"
+                        action="{% if slide %}{{ url_for('edit_slide', id=slide.id) }}{% else %}{{ url_for('carousel') }}{% endif %}"
+                        method="POST" enctype="multipart/form-data">
+
+                        <div class="form-group">
+                            <label for="slide-title">Title</label>
+                            <input type="text" id="slide-title" name="titulo" placeholder="Ex: Welcome to Don Birria"
+                                value="{{ slide.titulo if slide else '' }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="slide-subtitle">Subtitle</label>
+                            <input type="text" id="slide-subtitle" name="subtitulo" placeholder="Ex: The best Mexican food"
+                                value="{{ slide.subtitulo if slide else '' }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="slide-image">Image of the Slide</label>
+
+                            <input type="file" id="slide-image" name="slide-image" class="dropify" accept="image/*"
+                                data-allowed-file-extensions="jpg jpeg png gif" data-max-file-size="5M" {% if slide
+                                and slide.imagen_url %}
+                                data-default-file="{{ url_for('static', filename=slide.imagen_url) }}" {% endif %}>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-draft">Cancel</button>
+                            <button type="submit" class="btn btn-publish">
+                                {% if slide %}Save Changes{% else %}Publish Slide{% endif %}
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- LIST -->
+                <div class="table-wrapper">
+                    <h2>Slides in the Carousel</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Preview</th>
+                                <th>Title</th>
+                                <th>Subtitle</th>
+                                <th>Image</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in carrusel %}
+                            <tr>
+                                <td>{{ s.id }}</td>
+                                <td><img src="{{ url_for('static', filename=s.imagen_url) }}" class="thumb-img"></td>
+                                <td>{{ s.titulo }}</td>
+                                <td>{{ s.subtitulo }}</td>
+                                <td>{{ s.imagen_url }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <a href="{{ url_for('edit_slide', id=s.id) }}" class="btn-edit">Edit</a>
+                                        <button type="button" class="btn-delete"
+                                            onclick="deleteSlide('{{ s.id }}')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/js/dropify.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#slide-image').dropify({
+                messages: {
+                    'default': 'Drag and drop a file here or click',
+                    'replace': 'Drag and drop or click to replace',
+                    'remove': 'Remove',
+                    'error': 'Error: Please check file requirements.'
+                },
+                error: {
+                    'fileExtension': 'Extension not allowed (only JPG, JPEG, PNG, GIF).',
+                    'fileSize': 'File too large (5M max).'
+                }
+            });
+        });
+    </script>
+
+    <script>
+        function deleteSlide(id) {
+            Swal.fire({
+                title: "Delete slide?",
+                text: "You won't be able to undo this action.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes, delete",
+                cancelButtonText: "Cancel",
+                allowOutsideClick: false,
+                allowEscapeKey: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/carousel/delete/" + id;
+                }
+            });
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.querySelector('.dish-form');
+
+            form.addEventListener('submit', function (e) {
+                var tituloInput = document.getElementById('slide-title');
+                var subtituloInput = document.getElementById('slide-subtitle');
+
+                var titulo = tituloInput.value.trim();
+                var subtitulo = subtituloInput.value.trim();
+
+                var regexSeguro = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ'\s.,()\-!]+$/;
+
+                var error = "";
+
+                if (tituloInput.type !== "text" || subtituloInput.type !== "text") {
+                    error = "Input manipulation detected.";
+                }
+
+                if (!error && (!titulo || !subtitulo)) {
+                    error = "All fields are required.";
+                }
+                else if (!error && titulo.length > 100) {
+                    error = "Title too long (max 100 characters).";
+                }
+                else if (!error && subtitulo.length > 200) {
+                    error = "Subtitle too long (max 200 characters).";
+                }
+                else if (!error && !regexSeguro.test(titulo)) {
+                    error = "Title contains invalid characters.";
+                }
+                else if (!error && !regexSeguro.test(subtitulo)) {
+                    error = "Subtitle contains invalid characters.";
+                }
+
+                if (error) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: "error",
+                        title: "Validation Error",
+                        text: error,
+                        confirmButtonText: "Accept"
+                    });
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .thumb-img {
+            width: 90px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+
+</body>
+
+</html>

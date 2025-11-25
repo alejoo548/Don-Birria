@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Don birria Mexican Restaurant - Checkout</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/SweetAlert/sweetalert2.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <link rel="stylesheet" href="/static/css/paymentgateway.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="/static/css/templatemo-style.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a href="{{ url_for('home') }}" class="navbar-brand">
+                    <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                        style="height: 150px !important; width: auto; margin-top: -65px;">
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                    <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="{{ url_for('cart') }}" class="section-btn">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                            {% if cart_count > 0 %}
+                            <span class="badge" style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                {{ cart_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    {% if session['username'] %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            Hello, {{ session['username'] }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                    <i class="fa fa-history"></i> Purchase History
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('logout') }}" style="color: #333;">
+                                    <i class="fa fa-sign-out"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="checkout-section">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h2 class="checkout-title">Complete Your Order</h2>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-7 col-md-6">
+                    <div class="payment-form-container">
+
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li role="presentation" class="active">
+                                <a href="#paypal" aria-controls="paypal" role="tab" data-toggle="tab">
+                                    <i class="fa fa-paypal"></i> PayPal
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div role="tabpanel" class="tab-pane active" id="paypal">
+                                <h3 class="tab-title">Pay with PayPal</h3>
+                                <div class="paypal-btn-container text-center">
+                                    <p>You will be redirected to PayPal to complete your payment securely.</p>
+                                    <button id="paypalPaymentBtn" class="btn btn-pay btn-block"
+                                        style="background-color: #0070ba; max-width: 300px; margin: 20px auto;">
+                                        <i class="fa fa-paypal"></i> Pay with PayPal - ${{ "%.2f"|format(totals.total)
+                                        }}
+                                    </button>
+                                    <p><small>(This is a placeholder. PayPal integration pending).</small></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-6">
+                    <div class="order-summary-box">
+                        <h3>Order Summary</h3>
+
+                        {% if cart_items %}
+                        {% for item in cart_items %}
+                        <div class="summary-item">
+                            <span class="item-name">{{ item.quantity }}x {{ item.name }}</span>
+                            <span class="item-price">${{ "%.2f"|format(item.item_total) }}</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <p style="text-align: center; color: #999;">No items in cart</p>
+                        {% endif %}
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span>${{ "%.2f"|format(totals.subtotal) }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Shipping</span>
+                            <span>
+                                {% if totals.shipping == 0 %}
+                                FREE
+                                {% else %}
+                                ${{ "%.2f"|format(totals.shipping) }}
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <hr class="summary-divider total-divider">
+
+                        <div class="summary-item summary-total">
+                            <span>Total</span>
+                            <span>${{ "%.2f"|format(totals.total) }}</span>
+                        </div>
+                    </div>
+                    <div class="text-center" style="margin-top: 20px;">
+                        <a href="{{ url_for('cart') }}" class="btn-return-cart">
+                            <i class="fa fa-arrow-left"></i> Return to Cart
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/wow.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/smoothscroll.js"></script>
+    <script src="/static/js/custom.js"></script>
+    <script src="/static/js/paymentgateway.js"></script>
+
+</body>
+
+</html>

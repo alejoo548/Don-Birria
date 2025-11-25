@@ -1,0 +1,97 @@
+/*
+==================================================
+Estilos para el Nuevo Formulario de Login
+==================================================
+*/
+
+/* Hacemos la sección de login más alta para que se sienta como una página */
+#contact {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+/* La caja principal del login */
+.login-box {
+    background: rgba(255, 255, 255, 0.05); /* Fondo oscuro semitransparente */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+    padding: 40px;
+    border-radius: 8px; /* Bordes redondeados */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Sombra para dar profundidad */
+    text-align: center; /* Centra el logo y el título */
+}
+
+/* Estilo para el logo */
+.login-logo {
+    width: 150px; /* Tamaño del logo */
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 50%; /* Si quieres el logo circular */
+    background: #222; /* Fondo para el logo, por si es transparente */
+}
+
+/* Estilo para el título "Iniciar Sesión" */
+.login-box h2 {
+    color: #fff; /* Título en blanco */
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 2.5em; /* Texto más grande y llamativo */
+}
+
+/* Estilos para los campos (inputs) */
+.login-box .form-control {
+    background: #333; /* Fondo oscuro para inputs */
+    border: 1px solid #444; /* Borde sutil */
+    color: #fff; /* Texto en blanco */
+    margin-bottom: 20px; /* Espacio entre inputs */
+    height: 50px; /* Inputs más altos */
+    font-size: 16px;
+    border-radius: 5px; /* Bordes redondeados para los inputs */
+}
+
+/* Color del texto 'placeholder' */
+.login-box .form-control::placeholder {
+    color: #888;
+}
+
+/* Estilo al seleccionar el input (efecto 'focus') */
+.login-box .form-control:focus {
+    border-color: #a94442; /* Color rojo de tu marca (el del botón) */
+    box-shadow: 0 0 10px rgba(169, 68, 66, 0.5); /* Brillo rojo sutil */
+    background: #3a3a3a; /* Fondo ligeramente más claro */
+}
+
+/* Estilo para el botón de "Entrar" */
+.login-box #cf-submit {
+    background: #a94442; /* Rojo oscuro (color del botón original) */
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 15px;
+    height: auto; /* Sobrescribir la altura por defecto */
+    width: 100%; /* Botón de ancho completo */
+    border-radius: 5px;
+}
+
+/* Efecto 'hover' para el botón */
+.login-box #cf-submit:hover {
+    background: #c94a47; /* Un rojo más brillante */
+    transform: translateY(-2px); /* Pequeño salto al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para enlaces adicionales */
+.login-links {
+    margin-top: 20px;
+}
+.login-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.login-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+}

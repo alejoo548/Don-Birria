@@ -1,0 +1,185 @@
+ /* --- ÁREA DE CONTENIDO (NUEVO) --- */
+ .content-area {
+    padding: 2rem;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.form-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.content-area h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #2C2C38;
+}
+
+.dish-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.dish-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.dish-form input[type="text"],
+.dish-form select,
+.dish-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #D0D0D0;
+    border-radius: 8px;
+    background-color: #F9F9F9;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dish-form input[type="text"]:focus,
+.dish-form select:focus,
+.dish-form textarea:focus {
+    outline: none;
+    border-color: #E91E63;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+
+.dish-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* --- Estilo para Subir Archivo --- */
+.file-upload-wrapper {
+    position: relative;
+}
+
+.file-upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border: 2px dashed #D0D0D0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.file-upload-label:hover {
+    border-color: #E91E63;
+    background-color: #FFF8FA;
+}
+
+.file-upload-label svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    color: #888;
+}
+
+.file-upload-label span {
+    color: #555;
+    font-weight: 500;
+}
+
+.file-upload-label small {
+    color: #888;
+}
+
+/* Oculta el input de archivo real */
+.file-upload-wrapper input[type="file"] {
+    display: none;
+}
+
+/* Vista Previa de Imagen */
+#image-preview {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+#image-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #E0E0E0;
+    object-fit: cover;
+}
+
+/* --- Botones del Formulario --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-publish {
+    background-color: #E91E63;
+    color: #fff;
+}
+
+.btn-publish:hover {
+    background-color: #C2185B;
+}
+
+.btn-draft {
+    background-color: #E0E0E0;
+    color: #333;
+}
+
+.btn-draft:hover {
+    background-color: #C7C7C7;
+}
+
+    /* Texto más pequeño y elegante */
+    .dropify-wrapper .dropify-message p {
+        font-size: 16px !important;
+        /* Ajustado a 16px para mejor legibilidad */
+        font-weight: 400 !important;
+        color: #999 !important;
+        margin: 5px 0 0 0 !important;
+    }
+
+    /* Icono más sutil */
+    .dropify-wrapper .dropify-message .file-icon {
+        font-size: 40px !important;
+        /* Ajustado de 35px */
+        color: #ccc !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Área general */
+    .dropify-wrapper {
+        border: 2px dashed #e3e6f0 !important;
+        border-radius: 6px !important;
+        min-height: 180px !important;
+    }
+
+    .dropify-wrapper .dropify-message {
+        padding: 40px 20px !important;
+    }
+
+    /* Efectos hover */
+    .dropify-wrapper:hover {
+        border-color: #d1d3e2 !important;
+    }

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <title>Don birria Mexican Restaurant</title>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+     <link rel="stylesheet" href="/static/css/animate.css">
+     <link rel="stylesheet" href="/static/css/owl.carousel.css">
+     <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="/static/SweetAlert/sweetalert2.min.css">
+     <link rel="stylesheet" href="/static/css/magnific-popup.css">
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <link rel="stylesheet" href="/static/css/templatemo-style.css">
+     <link rel="stylesheet" href="/static/css/custom.css">
+     <link rel="stylesheet" href="/static/css/login.css">
+
+     <!-- Flatpickr CSS -->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_red.css">
+
+     <style>
+          #cf-birthdate {
+               color: #333 !important;
+               background-color: #fff !important;
+               font-weight: 400;
+          }
+
+          #cf-birthdate::placeholder {
+               color: #999 !important;
+               opacity: 1;
+          }
+
+          #cf-birthdate.flatpickr-input {
+               color: #333 !important;
+          }
+
+          .flatpickr-input[readonly] {
+               color: #333 !important;
+               background-color: #fff !important;
+               cursor: pointer !important;
+          }
+
+          .flatpickr-calendar {
+               box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          }
+
+          .flatpickr-day.selected {
+               background: #D43F54 !important;
+               border-color: #D43F54 !important;
+          }
+
+          .flatpickr-day.selected:hover {
+               background: #b8354a !important;
+               border-color: #b8354a !important;
+          }
+
+          .flatpickr-day.today {
+               border-color: #D43F54 !important;
+          }
+
+          .flatpickr-day.today:hover {
+               background: #f8f9fa;
+               border-color: #D43F54 !important;
+          }
+     </style>
+</head>
+
+<body data-redirect-url="{{ redirect_to }}">
+     <section class="preloader">
+          <div class="spinner"><span class="spinner-rotate"></span></div>
+     </section>
+
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <a href="{{ url_for('home') }}" class="navbar-brand">
+                         <img src="/static/images/Don birria logo.png" alt="Logo Don Birria"
+                              style="height: 150px !important; width: auto; margin-top: -65px;">
+                    </a>
+               </div>
+
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="{{ url_for('index') }}" class="smoothScroll">Home</a></li>
+                         <li><a href="{{ url_for('home') }}#about" class="smoothScroll">About</a></li>
+                         <li><a href="{{ url_for('contact') }}#contact" class="smoothScroll">Contact</a></li>
+                         <li><a href="{{ url_for('menu') }}" class="smoothScroll">Menu</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li>
+                              <a href="{{ url_for('cart') }}" class="section-btn">
+                                   <i class="fa fa-shopping-cart"></i> Cart
+                                   {% if cart_count > 0 %}
+                                   <span class="badge"
+                                        style="background-color: #fff; color: #D44A5B; margin-left: 5px;">
+                                        {{ cart_count }}
+                                   </span>
+                                   {% endif %}
+                              </a>
+                         </li>
+
+                         {% if session['username'] %}
+                         <li class="dropdown">
+                              <a href="#" class="dropdown-toggle section-btn" data-toggle="dropdown" role="button"
+                                   aria-haspopup="true" aria-expanded="false">
+                                   Hello, {{ session['username'] }} <span class="caret"></span>
+                              </a>
+                              <ul class="dropdown-menu">
+                                   <li>
+                                        <a href="{{ url_for('purchase_history') }}" style="color: #333;">
+                                             <i class="fa fa-history"></i> Purchase History
+                                        </a>
+                                   </li>
+                                   <li>
+                                        <a href="{{ url_for('logout') }}" style="color: #333;">
+                                             <i class="fa fa-sign-out"></i> Log out
+                                        </a>
+                                   </li>
+                              </ul>
+                         </li>
+                         {% else %}
+                         <li>
+                              <a href="{{ url_for('login') }}" class="section-btn">Login</a>
+                         </li>
+                         {% endif %}
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+     <section id="register" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+                    <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+                         <div class="login-box wow fadeInUp" data-wow-delay="0.4s">
+                              <img src="/static/images/Don birria logo.png" alt="Logo Don Birria" class="login-logo">
+                              <h2>Sign Up</h2>
+                              <form action="{{ url_for('register') }}" method="post" id="register-form" role="form">
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="text" class="form-control" id="cf-name" name="name"
+                                             placeholder="Name" required maxlength="50">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="text" class="form-control" id="cf-lastname" name="lastname"
+                                             placeholder="Last name" required maxlength="50">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="text" class="form-control" id="cf-birthdate" name="birthdate"
+                                             placeholder="Birth Date (MM/DD/YYYY)" required autocomplete="off"
+                                             style="background: #fff; cursor: pointer;">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="text" class="form-control" id="cf-username" name="username"
+                                             placeholder="Username" required maxlength="25">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="email" class="form-control" id="cf-email" name="email"
+                                             placeholder="Email" required maxlength="100">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="password" class="form-control" id="cf-password" name="password"
+                                             placeholder="Password" required
+                                             pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                                             title="Must be at least 8 characters and include an uppercase, a lowercase, and a number.">
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <input type="password" class="form-control" id="cf-confirm-password"
+                                             name="confirm-password" placeholder="Confirm Password" required>
+                                   </div>
+
+                                   <div class="col-md-12 col-sm-12">
+                                        <div class="center-block" style="width: 304px;">
+                                             <div class="g-recaptcha"
+                                                  data-sitekey="6LemYwgsAAAAAFJ_UQyEongRYAh9EWDpNOro49Rn"></div>
+                                        </div>
+                                   </div>
+                                   <div class="col-md-12 col-sm-12">
+                                        <button type="submit" class="form-control" id="cf-submit" name="submit">Create
+                                             Account</button>
+                                   </div>
+                              </form>
+
+                              <div class="login-links">
+                                   <a href="{{ url_for('login') }}">I already have an account.</a>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     {% if msg %}
+     <script>
+          const redirectUrl = (document.body.dataset.redirectUrl || '').trim();
+          const iconType = ('{{ icon_type|default("") }}').trim();
+          const message = ('{{ msg|default("") }}').trim();
+
+          if (message) {
+               Swal.fire({
+                    icon: iconType || 'info',
+                    title: 'Attention!',
+                    text: message,
+                    confirmButtonText: 'Accept'
+               }).then((result) => {
+                    if (result.isConfirmed && iconType === 'success' && redirectUrl) {
+                         window.location.assign(redirectUrl);
+                    }
+               });
+          }
+     </script>
+     {% endif %}
+
+     <script src="/static/js/jquery.js"></script>
+     <script src="/static/js/bootstrap.min.js"></script>
+     <script src="/static/js/custom.js"></script>
+     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+     <!-- Flatpickr JS -->
+     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+     <script>
+          document.addEventListener('DOMContentLoaded', () => {
+
+               const form = document.getElementById('register-form');
+               const regexText = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ'\s.,'!()\-]+$/;
+               const birthdateInput = document.getElementById('cf-birthdate');
+
+               const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+               const numericFormat = /^\d+$/;
+
+               const today = new Date();
+               const maxDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+               const minDate = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+
+               const picker = flatpickr(birthdateInput, {
+                    dateFormat: "m/d/Y",
+                    maxDate: maxDate,
+                    minDate: minDate,
+                    defaultDate: new Date(2000, 0, 1),
+                    allowInput: true,
+                    clickOpens: true,
+                    disableMobile: true,
+                    locale: {
+                         firstDayOfWeek: 0,
+                         weekdays: {
+                              shorthand: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                              longhand: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+                         },
+                         months: {
+                              shorthand: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                              longhand: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+                         }
+                    },
+                    onChange: function (selectedDates, dateStr, instance) {
+                         birthdateInput.value = dateStr;
+                         birthdateInput.style.color = '#333';
+
+                         if (selectedDates.length > 0) {
+                              const birth = selectedDates[0];
+                              const now = new Date();
+                              const age = now.getFullYear() - birth.getFullYear() - ((now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) ? 1 : 0);
+
+                              if (age < 13) {
+                                   Swal.fire({
+                                        icon: 'warning',
+                                        title: 'Age Restriction',
+                                        text: 'You must be at least 13 years old to register.',
+                                        confirmButtonColor: '#D43F54'
+                                   });
+                                   instance.clear();
+                              }
+                         }
+                    }
+               });
+
+               birthdateInput.addEventListener('click', function () {
+                    picker.open();
+               });
+
+               birthdateInput.addEventListener('input', function () {
+                    this.style.color = '#333';
+               });
+
+               birthdateInput.addEventListener('change', function () {
+                    this.style.color = '#333';
+               });
+
+               form.addEventListener('submit', (e) => {
+
+                    const name = document.getElementById('cf-name').value.trim();
+                    const lastname = document.getElementById('cf-lastname').value.trim();
+                    const username = document.getElementById('cf-username').value.trim();
+                    const email = document.getElementById('cf-email').value.trim();
+                    const password = document.getElementById('cf-password').value.trim();
+                    const confirmPassword = document.getElementById('cf-confirm-password').value.trim();
+                    const birthdate = birthdateInput.value;
+
+                    let error = "";
+
+                    const illegalTypes = ["date", "number", "file"];
+
+                    ["cf-name", "cf-lastname", "cf-username", "cf-email"].forEach(id => {
+                         const el = document.getElementById(id);
+                         if (illegalTypes.includes(el.type)) {
+                              error = "Invalid input detected: field type was manipulated.";
+                         }
+                    });
+
+                    if (!birthdate) {
+                         error = "Birth date is required.";
+                    } else {
+                         const parts = birthdate.split('/');
+                         const birth = new Date(parts[2], parts[0] - 1, parts[1]);
+                         const now = new Date();
+                         const age = now.getFullYear() - birth.getFullYear() -
+                              ((now.getMonth() < birth.getMonth() ||
+                                   (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) ? 1 : 0);
+
+                         if (birth > now) {
+                              error = "Birth date cannot be in the future.";
+                         } else if (age < 13) {
+                              error = "You must be at least 13 years old.";
+                         } else if (age > 120) {
+                              error = "Invalid birth date.";
+                         }
+                    }
+
+                    if (numericFormat.test(name) || dateFormat.test(name)) {
+                         error = "Invalid characters in Name.";
+                    }
+                    if (numericFormat.test(lastname) || dateFormat.test(lastname)) {
+                         error = "Invalid characters in Last Name.";
+                    }
+                    if (numericFormat.test(username) || dateFormat.test(username)) {
+                         error = "Invalid characters in Username.";
+                    }
+
+                    if (Array.from(document.querySelectorAll("input"))
+                         .some(input => input.type === "file")) {
+
+                         error = "File upload detected. Not allowed.";
+                    }
+
+                    if (!error && (name.length > 50 || lastname.length > 50 ||
+                         username.length > 25 || email.length > 100)) {
+
+                         error = "One or more fields exceed maximum allowed length.";
+                    }
+
+                    if (!error && !regexText.test(name)) {
+                         error = "Name contains invalid characters.";
+                    }
+                    if (!error && !regexText.test(lastname)) {
+                         error = "Last name contains invalid characters.";
+                    }
+                    if (!error && !regexText.test(username)) {
+                         error = "Username contains invalid characters.";
+                    }
+
+                    const forbidden = /[<>\/]/;
+                    if (!error && forbidden.test(name + lastname + username)) {
+                         error = "HTML/script characters detected.";
+                    }
+
+                    const passStrong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+                    if (!error && !passStrong.test(password)) {
+                         error = "Password does not meet security requirements.";
+                    }
+
+                    if (!error && password !== confirmPassword) {
+                         error = "Passwords do not match.";
+                    }
+
+                    if (error) {
+                         e.preventDefault();
+                         Swal.fire({
+                              icon: "error",
+                              title: "Validation Error",
+                              text: error
+                         });
+                    }
+
+               });
+          });
+     </script>
+
+</body>
+
+</html>

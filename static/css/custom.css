@@ -1,0 +1,58 @@
+/*
+==================================================
+   ARCHIVO: custom.css
+   TEMA: ALEBRIJE (MODO OSCURO)
+==================================================
+*/
+
+/* --- 1. Paleta de Colores --- */
+:root {
+    --azul-alebrije: #00B4D8;
+    --verde-jungla: #007A5A;
+    --naranja-vibrante: #FF6D00;
+    --amarillo-sol: #FFD600;
+    --fondo-carbon: #212529; /* Base de fondo */
+    --fondo-footer: #1B1F22; /* Un poco más oscuro */
+    --texto-claro: #F8F9FA;
+  }
+  
+  /* --- 2. Estilos Generales (Cuerpo y Texto) --- */
+  body {
+    background: var(--fondo-carbon);
+    color: var(--texto-claro);
+  }
+  
+  /* Hacemos que todas las secciones tengan el fondo oscuro */
+  #about, #menu, #team, #contact {
+    background-color: var(--fondo-carbon);
+  }
+  
+  /* Títulos Principales (Azul) */
+  .section-title h2,
+  h1, h2, h3 {
+    color: var(--azul-alebrije)
+  }
+
+  /*
+==================================================
+   ARREGLO: Hacer textos de párrafo más brillantes
+==================================================
+*/
+
+/* 1. Texto de párrafos generales (como en "About") */
+p {
+    color: var(--texto-claro);
+    opacity: 1; /* <-- Cambio: de 0.9 a 1 (blanco brillante) */
+  }
+  
+  /* 2. Descripción de platillos en el Menú */
+  .menu-thumb .menu-item p {
+    color: var(--texto-claro);
+    opacity: 1; /* <-- Cambio: de 0.8 a 1 (blanco brillante) */
+  }
+  
+  /* 3. Texto del pie de página (Footer) */
+  #footer p, #footer .copyright-text {
+      color: var(--texto-claro);
+      opacity: 0.95; /* <-- Cambio: de 0.7 a 0.95 (casi brillante) */
+  }
